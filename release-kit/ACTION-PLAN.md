@@ -29,6 +29,13 @@
 > - 支持页：https://prompt-atelier-1jg.pages.dev/support
 > - 首页：https://prompt-atelier-1jg.pages.dev/
 > - 说明：Pages 单文件上限 25 MiB，106 MB 安装包不在此托管；`/downloads/` 提供获取说明与 SHA256。
+>
+> **2026-11-28 GitHub Release 已发布**：
+> - 仓库：https://github.com/ppcckk/prompt-atelier
+> - Release：https://github.com/ppcckk/prompt-atelier/releases/tag/v1.2.1
+> - 安装版：https://github.com/ppcckk/prompt-atelier/releases/download/v1.2.1/PromptAtelier-Setup-1.2.1-x64.exe
+> - 便携版：https://github.com/ppcckk/prompt-atelier/releases/download/v1.2.1/PromptAtelier-Portable-1.2.1-x64.exe
+> - 资产当前未签名；商店提交前仍需代码签名证书。
 
 ---
 
