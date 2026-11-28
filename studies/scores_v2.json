@@ -1,0 +1,82 @@
+{
+  "cases": {
+    "P05": {
+      "original": {
+        "accuracy": 88,
+        "completeness": 92,
+        "clarity": 94,
+        "executability": 90
+      },
+      "v1": {
+        "accuracy": 94,
+        "completeness": 92,
+        "clarity": 96,
+        "executability": 92
+      },
+      "v2": {
+        "accuracy": 94,
+        "completeness": 92,
+        "clarity": 95,
+        "executability": 93
+      },
+      "note": "V2 去掉了虚构人名、电话和 X 月 X 日，改用“新的上线时间另行同步”；语气和补救安排保留，发送前不再需要替换占位。",
+      "v2_avg": 93.5,
+      "v1_avg": 93.5,
+      "original_avg": 91.0,
+      "v2_delta_v1": 0.0,
+      "v2_delta_original": 2.5
+    },
+    "P09": {
+      "original": {
+        "accuracy": 96,
+        "completeness": 90,
+        "clarity": 96,
+        "executability": 96
+      },
+      "v1": {
+        "accuracy": 78,
+        "completeness": 92,
+        "clarity": 94,
+        "executability": 82
+      },
+      "v2": {
+        "accuracy": 95,
+        "completeness": 93,
+        "clarity": 96,
+        "executability": 96
+      },
+      "note": "V2 取消了“为提升系统稳定性与服务能力”的动机和四处占位，只保留时间、影响、保存动作；篇幅 76 字，偏短，但可直接发送。",
+      "v2_avg": 95.0,
+      "v1_avg": 86.5,
+      "original_avg": 94.5,
+      "v2_delta_v1": 8.5,
+      "v2_delta_original": 0.5
+    },
+    "P10": {
+      "original": {
+        "accuracy": 94,
+        "completeness": 94,
+        "clarity": 92,
+        "executability": 94
+      },
+      "v1": {
+        "accuracy": 92,
+        "completeness": 90,
+        "clarity": 96,
+        "executability": 90
+      },
+      "v2": {
+        "accuracy": 93,
+        "completeness": 95,
+        "clarity": 95,
+        "executability": 93
+      },
+      "note": "V2 给出了可执行的整改方向，未编造检测结论、电话、日期；仍保留“管理不到位/全面清洁消毒”等概括性表述，严格保真下仍属轻度推断。",
+      "v2_avg": 94.0,
+      "v1_avg": 92.0,
+      "original_avg": 93.5,
+      "v2_delta_v1": 2.0,
+      "v2_delta_original": 0.5
+    }
+  }
+}

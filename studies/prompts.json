@@ -1,0 +1,514 @@
+[
+  {
+    "id": "P01",
+    "scene": "品牌文案",
+    "title": "智能手表朋友圈文案",
+    "original": "帮我想 3 条智能手表的朋友圈文案，目标受众是 25-35 岁的上班族，突出续航和健康监测，语气轻松，不要夸张。",
+    "auto": {
+      "goal": "想 3 条智能手表的朋友圈文案",
+      "scope": "想 3 条智能手表的朋友圈",
+      "audience": "25-35 岁的上班族",
+      "output": {
+        "form": "标题 + 正文 + 行动号召",
+        "channel": null,
+        "base": null,
+        "length": "约 3 条",
+        "structure": null,
+        "explicit": true,
+        "suggested": true,
+        "confidence": 0,
+        "evidence": null
+      },
+      "score": 82
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role"
+    ],
+    "analysis": {
+      "score": 90,
+      "language": "zh",
+      "role": "资深品牌文案策划",
+      "goal": "写 3 条智能手表的朋友圈文案",
+      "scope": "智能手表",
+      "audience": "25-35 岁的上班族",
+      "constraints": [
+        "must:突出续航和健康监测",
+        "style:语气轻松",
+        "avoid:不要夸张"
+      ],
+      "output": {
+        "form": "朋友圈文案（3 条）",
+        "length": "每条 80–120 字",
+        "structure": "钩子开头 → 卖点场景 → 互动结尾",
+        "channel": "朋友圈"
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位资深品牌文案策划。\n按下面的要求来就行，别跑偏。\n\n# 任务目标\n写 3 条智能手表的朋友圈文案\n\n# 背景与范围\n- 主题：智能手表\n\n# 目标受众\n25-35 岁的上班族\n\n# 约束条件\n1. 突出续航和健康监测\n2. 语气轻松\n3. 不要夸张\n\n# 输出格式\n- 形式：朋友圈文案（3 条）\n- 结构：钩子开头 → 卖点场景 → 互动结尾\n- 长度：每条 80–120 字\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持口语化、轻松的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P02",
+    "scene": "技术科普",
+    "title": "向新人解释 CAP 定理",
+    "original": "用通俗的话解释 CAP 定理，写给刚入行的后端新人，300 字以内，最后给一个选型建议。",
+    "auto": {
+      "goal": "用通俗的话解释 CAP 定理",
+      "scope": "用通俗的话 CAP 定理",
+      "audience": "刚入行的后端新人",
+      "output": {
+        "form": "结构化 Markdown（标题 + 分点）",
+        "channel": null,
+        "base": null,
+        "length": "不超过 300 字",
+        "structure": null,
+        "explicit": true,
+        "suggested": true,
+        "confidence": 0,
+        "evidence": null
+      },
+      "score": 83
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 90,
+      "language": "zh",
+      "role": "资深后端架构师",
+      "goal": "用通俗的话解释 CAP 定理",
+      "scope": "CAP 定理",
+      "audience": "刚入行的后端新人",
+      "constraints": [
+        "length:全文不超过 300 字",
+        "must:最后给出一个可执行的选型建议"
+      ],
+      "output": {
+        "form": "科普说明（Markdown）",
+        "length": "不超过 300 字",
+        "structure": "定义 → 三者取舍 → 选型建议",
+        "channel": null
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位资深后端架构师。\n\n# 任务目标\n用通俗的话解释 CAP 定理\n\n# 背景与范围\n- 主题：CAP 定理\n\n# 目标受众\n刚入行的后端新人\n\n# 约束条件\n1. 最后给出一个可执行的选型建议\n\n# 输出格式\n- 形式：科普说明（Markdown）\n- 结构：定义 → 三者取舍 → 选型建议\n- 长度：不超过 300 字\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P03",
+    "scene": "代码审查",
+    "title": "审查 Python 登录接口",
+    "original": "帮我审查这段 Python 登录接口代码，重点看安全和异常处理，不要改业务逻辑，输出问题清单和修复建议：\n\n```python\ndef login(request):\n    username = request.GET['username']\n    password = request.GET['password']\n    user = User.objects.get(username=username)\n    if user.password == password:\n        token = md5(user.id)\n        return {'token': token}\n    return {'error': 'bad password'}\n```",
+    "auto": {
+      "goal": "审查这段 Python 登录接口代码",
+      "scope": "Python 登录接口代码",
+      "audience": "user",
+      "output": {
+        "form": "checklist",
+        "channel": null,
+        "base": "checklist",
+        "length": null,
+        "structure": null,
+        "explicit": true,
+        "suggested": false,
+        "confidence": 0.9,
+        "evidence": "清单"
+      },
+      "score": 81
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "audience",
+      "output",
+      "role"
+    ],
+    "analysis": {
+      "score": 92,
+      "language": "en",
+      "role": "资深后端工程师",
+      "goal": "审查 Python 登录接口代码",
+      "scope": "Python 登录接口",
+      "audience": "开发团队",
+      "constraints": [
+        "must:重点看安全和异常处理",
+        "avoid:不要改业务逻辑"
+      ],
+      "output": {
+        "form": "问题清单 + 修复建议",
+        "length": "按需展开，不省略关键代码",
+        "structure": "按严重级别排序，修复建议含代码块",
+        "channel": null
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位资深后端工程师。\n\n# 任务目标\n审查 Python 登录接口代码\n\n# 背景与范围\n- 主题：Python 登录接口\n- 覆盖：安全、异常处理\n\n# 目标受众\n开发团队\n\n# 约束条件\n1. 重点看安全和异常处理\n2. 不要改业务逻辑\n\n# 原始材料\n```python\ndef login(request):\n    username = request.GET['username']\n    password = request.GET['password']\n    user = User.objects.get(username=username)\n    if user.password == password:\n        token = md5(user.id)\n        return {'token': token}\n    return {'error': 'bad password'}\n```\n\n# 输出格式\n- 形式：问题清单 + 修复建议\n- 结构：按严重级别排序，修复建议含代码块\n- 长度：按需展开，不省略关键代码\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P04",
+    "scene": "数据分析",
+    "title": "定位月度销售下滑",
+    "original": "受众是运营团队；根据下面这份月度销售数据，找出销售额下降的主要原因，给出最多 5 条行动建议，用表格呈现：\n\n月份,销售额,订单数,客单价,退款率\n7月,120000,800,150,3%\n8月,126000,820,154,3.1%\n9月,98000,700,140,6.8%",
+    "auto": {
+      "goal": "找出销售额下降的主要原因",
+      "scope": "销售额下降的主要原因",
+      "audience": "运营团队",
+      "output": {
+        "form": "表格",
+        "channel": null,
+        "base": "表格",
+        "length": "不超过 5 条",
+        "structure": "表格呈现，含表头",
+        "explicit": true,
+        "suggested": false,
+        "confidence": 0.9,
+        "evidence": "表格"
+      },
+      "score": 81
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 91,
+      "language": "zh",
+      "role": "资深数据分析师",
+      "goal": "找出销售额下降的主要原因",
+      "scope": "月度销售数据",
+      "audience": "运营团队",
+      "constraints": [
+        "must:用表格呈现结论与行动建议",
+        "prefer:行动建议不超过 5 条"
+      ],
+      "output": {
+        "form": "分析结论 + 行动建议表",
+        "length": "行动建议不超过 5 条",
+        "structure": "原因分析 → 数据证据 → 行动建议（表格）",
+        "channel": null
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位资深数据分析师。\n\n# 任务目标\n找出销售额下降的主要原因\n\n# 背景与范围\n- 主题：月度销售数据\n- 覆盖：原因\n\n# 目标受众\n运营团队\n\n# 约束条件\n1. 用表格呈现结论与行动建议\n2. 偏好：行动建议不超过 5 条\n\n# 原始材料\n月份,销售额,订单数,客单价,退款率\n7月,120000,800,150,3%\n8月,126000,820,154,3.1%\n9月,98000,700,140,6.8%\n\n# 输出格式\n- 形式：分析结论 + 行动建议表\n- 结构：原因分析 → 数据证据 → 行动建议（表格）\n- 长度：行动建议不超过 5 条\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P05",
+    "scene": "商务邮件",
+    "title": "项目延期通知客户",
+    "original": "以项目经理的身份，写一封邮件给客户，说明项目要延期一周，原因是第三方接口联调延迟，语气诚恳，给出补救安排，控制在 200 字以内。",
+    "auto": {
+      "goal": "写一封邮件给客户",
+      "scope": "一封邮件给客户",
+      "audience": "客户",
+      "output": {
+        "form": "邮件",
+        "channel": null,
+        "base": "邮件",
+        "length": "不超过 200 字",
+        "structure": null,
+        "explicit": true,
+        "suggested": false,
+        "confidence": 0.9,
+        "evidence": "邮件"
+      },
+      "score": 82
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 91,
+      "language": "zh",
+      "role": "项目经理",
+      "goal": "写一封项目延期通知邮件",
+      "scope": "项目延期一周（第三方接口联调延迟）",
+      "audience": "客户",
+      "constraints": [
+        "style:语气诚恳",
+        "must:给出明确的补救安排",
+        "length:全文不超过 200 字"
+      ],
+      "output": {
+        "form": "商务邮件",
+        "length": "不超过 200 字",
+        "structure": "致歉 → 原因 → 新时间 → 补救安排",
+        "channel": "邮件"
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位项目经理。\n\n# 任务目标\n写一封项目延期通知邮件\n\n# 背景与范围\n- 主题：项目延期一周（第三方接口联调延迟）\n\n# 目标受众\n客户\n\n# 约束条件\n1. 语气诚恳\n2. 给出明确的补救安排\n\n# 输出格式\n- 形式：商务邮件\n- 结构：致歉 → 原因 → 新时间 → 补救安排\n- 长度：不超过 200 字\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P06",
+    "scene": "学习计划",
+    "title": "30 天 SQL 入门计划",
+    "original": "受众是零基础职场人；帮我制定一个 30 天 SQL 入门学习计划，限制是每天 1 小时，目标是能独立写查询和做简单优化，输出按周安排的表格。",
+    "auto": {
+      "goal": "制定一个 30 天 SQL 入门学习计划",
+      "scope": "30 天 SQL 入门学习计划",
+      "audience": "零基础职场人",
+      "output": {
+        "form": "表格",
+        "channel": null,
+        "base": "表格",
+        "length": null,
+        "structure": "表格呈现，含表头",
+        "explicit": true,
+        "suggested": false,
+        "confidence": 0.9,
+        "evidence": "表格"
+      },
+      "score": 81
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 90,
+      "language": "zh",
+      "role": "SQL 培训讲师",
+      "goal": "制定一个 30 天 SQL 入门学习计划",
+      "scope": "零基础职场人 30 天 SQL 入门",
+      "audience": "零基础职场人",
+      "constraints": [
+        "must:每天学习 1 小时",
+        "must:能独立写查询并做简单优化",
+        "must:按周安排，用表格呈现"
+      ],
+      "output": {
+        "form": "按周学习计划表",
+        "length": "30 天",
+        "structure": "周次 / 主题 / 练习 / 验收标准",
+        "channel": null
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位SQL 培训讲师。\n\n# 任务目标\n制定一个 30 天 SQL 入门学习计划\n\n# 背景与范围\n- 主题：零基础职场人 30 天 SQL 入门\n\n# 目标受众\n零基础职场人\n\n# 约束条件\n1. 每天学习 1 小时\n2. 能独立写查询并做简单优化\n3. 按周安排，用表格呈现\n\n# 输出格式\n- 形式：按周学习计划表\n- 结构：周次 / 主题 / 练习 / 验收标准\n- 长度：30 天\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P07",
+    "scene": "技术选型",
+    "title": "PostgreSQL 与 MySQL 选型",
+    "original": "以架构师身份，给一个小团队选 SaaS 后台数据库，在 PostgreSQL 和 MySQL 之间二选一，受众是技术负责人，主要考虑运维成本和对半结构化字段的支持，输出结论和 3 条理由。",
+    "auto": {
+      "goal": "给一个小团队选 SaaS 后台数据库",
+      "scope": "给一个小团队 SaaS 后台数据库",
+      "audience": "技术负责人",
+      "output": {
+        "form": "标题 + 正文 + 行动号召",
+        "channel": null,
+        "base": null,
+        "length": "约 3 条",
+        "structure": null,
+        "explicit": true,
+        "suggested": true,
+        "confidence": 0,
+        "evidence": null
+      },
+      "score": 79
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 92,
+      "language": "zh",
+      "role": "资深架构师",
+      "goal": "为小团队选择 SaaS 后台数据库（PostgreSQL 与 MySQL 二选一）",
+      "scope": "SaaS 后台数据库选型",
+      "audience": "技术负责人",
+      "constraints": [
+        "must:在 PostgreSQL 与 MySQL 之间二选一",
+        "must:重点考虑运维成本",
+        "must:重点考虑半结构化字段支持"
+      ],
+      "output": {
+        "form": "选型结论 + 3 条理由",
+        "length": "结论 1 段 + 理由 3 条",
+        "structure": "结论先行 → 对比维度 → 理由 → 风险提示",
+        "channel": null
+      },
+      "issues": [
+        "存在 1 个过长句子"
+      ]
+    },
+    "optimized": "# 角色\n你是一位资深架构师。\n\n# 任务目标\n为小团队选择 SaaS 后台数据库（PostgreSQL 与 MySQL 二选一）\n\n# 背景与范围\n- 主题：SaaS 后台数据库选型\n- 覆盖：运维成本、对半结构化字段的支持\n\n# 目标受众\n技术负责人\n\n# 约束条件\n1. 在 PostgreSQL 与 MySQL 之间二选一\n2. 重点考虑运维成本\n3. 重点考虑半结构化字段支持\n\n# 输出格式\n- 形式：选型结论 + 3 条理由\n- 结构：结论先行 → 对比维度 → 理由 → 风险提示\n- 长度：结论 1 段 + 理由 3 条\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P08",
+    "scene": "运营策划",
+    "title": "社区咖啡店开业活动",
+    "original": "给一家社区咖啡店做开业活动方案，受众是社区居民和周边上班族，限制是预算 5000 元，目标是一个月内积累 300 个会员，输出可执行的活动清单和预算表。",
+    "auto": {
+      "goal": "给一家社区咖啡店做开业活动方案",
+      "scope": "给一家社区咖啡店开业活动方案",
+      "audience": "社区居民和周边上班族",
+      "output": {
+        "form": "清单",
+        "channel": null,
+        "base": "清单",
+        "length": null,
+        "structure": null,
+        "explicit": true,
+        "suggested": false,
+        "confidence": 0.9,
+        "evidence": "清单"
+      },
+      "score": 79
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 89,
+      "language": "zh",
+      "role": "活动运营策划",
+      "goal": "策划社区咖啡店开业活动",
+      "scope": "社区咖啡店开业（预算 5000 元，目标 300 名会员）",
+      "audience": "社区居民和周边上班族",
+      "constraints": [
+        "must:总预算不超过 5000 元",
+        "must:一个月内积累 300 名会员",
+        "must:活动可落地执行"
+      ],
+      "output": {
+        "form": "活动清单 + 预算表",
+        "length": "一个月执行周期",
+        "structure": "活动排期 → 物料与预算 → 拉新路径",
+        "channel": null
+      },
+      "issues": [
+        "存在 1 个过长句子"
+      ]
+    },
+    "optimized": "# 角色\n你是一位活动运营策划。\n\n# 任务目标\n策划社区咖啡店开业活动\n\n# 背景与范围\n- 主题：社区咖啡店开业（预算 5000 元，目标 300 名会员）\n\n# 目标受众\n社区居民和周边上班族\n\n# 约束条件\n1. 总预算不超过 5000 元\n2. 一个月内积累 300 名会员\n3. 活动可落地执行\n\n# 输出格式\n- 形式：活动清单 + 预算表\n- 结构：活动排期 → 物料与预算 → 拉新路径\n- 长度：一个月执行周期\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P09",
+    "scene": "公文改写",
+    "title": "服务器升级全员通知",
+    "original": "受众是全公司员工；把下面这段话改写成全员通知，保留事实，语气正式但不生硬，不要添加未提供的信息：本周五下午三点到五点服务器升级，期间内部系统可能中断，请大家提前保存工作。",
+    "auto": {
+      "goal": "把下面这段话改写成全员通知",
+      "scope": "把下面这段话成全员通知",
+      "audience": "全公司员工",
+      "output": {
+        "form": "结构化 Markdown（标题 + 分点）",
+        "channel": null,
+        "base": null,
+        "length": null,
+        "structure": null,
+        "explicit": false,
+        "suggested": true,
+        "confidence": 0,
+        "evidence": null
+      },
+      "score": 79
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role",
+      "constraints"
+    ],
+    "analysis": {
+      "score": 90,
+      "language": "zh",
+      "role": "IT 沟通负责人",
+      "goal": "把下面这段话改写成全员通知",
+      "scope": "服务器升级通知",
+      "audience": "全公司员工",
+      "constraints": [
+        "style:语气正式但不生硬",
+        "must:保留事实，不添加未提供的信息",
+        "must:说明周五 15:00–17:00 系统可能中断",
+        "must:提醒员工提前保存工作"
+      ],
+      "output": {
+        "form": "全员通知",
+        "length": "不限（信息完整即可）",
+        "structure": "标题 → 影响范围 → 时间 → 注意事项",
+        "channel": null
+      },
+      "issues": [
+        "存在 1 个过长句子"
+      ]
+    },
+    "optimized": "# 角色\n你是一位IT 沟通负责人。\n请严格遵循以下要求，确保输出可直接使用。\n\n# 任务目标\n把下面这段话改写成全员通知\n\n# 背景与范围\n- 主题：服务器升级通知\n\n# 目标受众\n全公司员工\n\n# 约束条件\n1. 语气正式但不生硬\n2. 保留事实，不添加未提供的信息\n3. 说明周五 15:00–17:00 系统可能中断\n4. 提醒员工提前保存工作\n\n# 输出格式\n- 形式：全员通知\n- 结构：标题 → 影响范围 → 时间 → 注意事项\n- 长度：不限（信息完整即可）\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持正式、严谨的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  },
+  {
+    "id": "P10",
+    "scene": "危机公关",
+    "title": "门店食品安全投诉回应",
+    "original": "受众是受影响顾客和公众；写一份关于门店食品安全投诉的公开回应，承认问题、说明整改、安抚顾客，语气真诚，不要推卸责任，300 字左右。",
+    "auto": {
+      "goal": "写一份关于门店食品安全投诉的公开回应",
+      "scope": "门店食品安全投诉的公开回应",
+      "audience": "受影响顾客和公众",
+      "output": {
+        "form": "结构化 Markdown（标题 + 分点）",
+        "channel": null,
+        "base": null,
+        "length": "约 300 字",
+        "structure": null,
+        "explicit": true,
+        "suggested": true,
+        "confidence": 0,
+        "evidence": null
+      },
+      "score": 90
+    },
+    "corrected": [
+      "goal",
+      "scope",
+      "output",
+      "role"
+    ],
+    "analysis": {
+      "score": 92,
+      "language": "zh",
+      "role": "品牌公关负责人",
+      "goal": "写一份门店食品安全投诉的公开回应",
+      "scope": "门店食品安全投诉",
+      "audience": "受影响顾客和公众",
+      "constraints": [
+        "style:语气真诚",
+        "avoid:不要推卸责任",
+        "length:300 字左右"
+      ],
+      "output": {
+        "form": "公开回应（声明）",
+        "length": "约 300 字",
+        "structure": "承认问题 → 整改措施 → 安抚与联系方式",
+        "channel": null
+      },
+      "issues": []
+    },
+    "optimized": "# 角色\n你是一位品牌公关负责人。\n\n# 任务目标\n写一份门店食品安全投诉的公开回应\n\n# 背景与范围\n- 主题：门店食品安全投诉\n\n# 目标受众\n受影响顾客和公众\n\n# 约束条件\n1. 语气真诚\n2. 不要推卸责任\n\n# 输出格式\n- 形式：公开回应（声明）\n- 结构：承认问题 → 整改措施 → 安抚与联系方式\n- 长度：约 300 字\n\n# 质量要求\n- 忠于「任务目标」，不扩写未要求的内容\n- 保持与原始需求一致的语气，不擅自拔高或降格\n- 不编造事实、数据或引用；不确定处标注 [待确认]\n- 使用与原始需求相同的语言，术语前后一致\n- 直接给出结果，不重复题目或解释规则\n- 输出前逐条核对上述约束与输出格式。\n\n---\n严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。"
+  }
+]

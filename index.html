@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>提示词工坊 · Prompt Atelier</title>
+<meta name="description" content="把随手写的提示词拆成目标、范围、受众、约束与输出格式，并生成更清晰、可执行的版本。本地运行，原文对照，支持版本迭代与导出。" />
+<meta name="theme-color" content="#07090d" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M18 15c2 .6 3.2 2.3 3.6 5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-diff" viewBox="0 0 24 24"><path d="M6 3v18M18 3v18"/><path d="M6 8h5M6 16h5M13 12h5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v4H8z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6L2 12l6 6"/><path d="M16 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="提示词工坊首页">
+      <span class="brand-mark"><svg><use href="#i-spark"/></svg></span>
+      <span class="brand-text">
+        <strong>提示词工坊</strong>
+        <span>PROMPT ATELIER</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" id="btnExamples" type="button">
+        <svg><use href="#i-list"/></svg><span>示例</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btnHistory" type="button">
+        <svg><use href="#i-history"/></svg><span>历史</span><span class="count" id="historyCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon-sun"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> 本地解析 · 不上传 · 无账号</div>
+        <h1>把随口一句，<br/><em>打磨成能直接执行的提示词。</em></h1>
+        <p>自动拆出核心目标、任务范围、目标受众、约束条件与期望输出，保留原意和语气，再生成结构清晰、可直接使用的版本。</p>
+      </div>
+      <ul class="hero-points">
+        <li><svg><use href="#i-target"/></svg><div><strong>五要素解析</strong><span>目标 / 范围 / 受众 / 约束 / 输出</span></div></li>
+        <li><svg><use href="#i-diff"/></svg><div><strong>原文逐词对照</strong><span>看清改了什么、为什么改</span></div></li>
+        <li><svg><use href="#i-refresh"/></svg><div><strong>版本持续迭代</strong><span>在优化版上继续优化</span></div></li>
+      </ul>
+    </section>
+
+    <section class="composer card" id="composer">
+      <div class="composer-head">
+        <div>
+          <h2>原始提示词</h2>
+          <p>口语、零散、只有一句话都可以，越具体解析越准。</p>
+        </div>
+        <div class="composer-head-right">
+          <span class="char-count" id="charCount">0 字</span>
+          <button class="btn btn-quiet btn-xs" id="btnClear" type="button">清空</button>
+        </div>
+      </div>
+
+      <div class="textarea-wrap">
+        <textarea id="input" rows="7" spellcheck="false" placeholder="例如：帮我写一个关于智能手表的推广文案，300 字左右。目标受众是 25-35 岁的年轻上班族，语气轻松一点，不要太夸张，最好能突出续航和健康监测功能。输出要适合小红书风格。"></textarea>
+        <div class="textarea-foot">
+          <span class="kbd-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd> 生成</span>
+          <span class="privacy"><svg><use href="#i-shield"/></svg> 内容只停留在本机浏览器</span>
+        </div>
+      </div>
+
+      <div class="examples" id="examples" aria-label="示例提示词"></div>
+
+      <div class="controls">
+        <label class="control">
+          <span class="control-label">优化模式</span>
+          <span class="select-wrap">
+            <select id="modeSel">
+              <option value="standard">标准优化</option>
+              <option value="fidelity">保真改写</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </span>
+        </label>
+        <div class="control">
+          <span class="control-label">优化强度</span>
+          <div class="segmented" id="strengthGroup" role="group" aria-label="优化强度">
+            <button type="button" data-strength="conservative">保守</button>
+            <button type="button" data-strength="standard" class="active">标准</button>
+            <button type="button" data-strength="deep">深度</button>
+          </div>
+        </div>
+        <label class="control">
+          <span class="control-label">语气</span>
+          <span class="select-wrap">
+            <select id="toneSel">
+              <option value="keep">保持原语气</option>
+              <option value="formal">更正式</option>
+              <option value="casual">更口语</option>
+              <option value="neutral">中性克制</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </span>
+        </label>
+        <label class="control">
+          <span class="control-label">语言</span>
+          <span class="select-wrap">
+            <select id="langSel">
+              <option value="auto">自动识别</option>
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </span>
+        </label>
+        <details class="advanced">
+          <summary>高级选项 <svg><use href="#i-chevron"/></svg></summary>
+          <div class="advanced-body">
+            <label class="switch-row"><input type="checkbox" id="optRole" checked /><span class="switch"></span><span>补充角色设定</span></label>
+            <label class="switch-row"><input type="checkbox" id="optChecklist" checked /><span class="switch"></span><span>追加自检清单</span></label>
+          </div>
+        </details>
+        <button class="btn btn-primary btn-lg" id="btnOptimize" type="button">
+          <span>生成优化版</span>
+          <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <p class="mode-hint" id="modeHint" hidden>保真改写：只改表达，不新增事实、原因或承诺；自动附意图账本、信息缺口与验收清单。</p>
+    </section>
+
+    <section class="loading card" id="loading" hidden aria-live="polite">
+      <div class="loading-head">
+        <span class="spinner"></span>
+        <div><strong>正在打磨提示词</strong><span id="loadingNote">拆解语义结构…</span></div>
+      </div>
+      <div class="loading-track"><i id="loadingBar"></i></div>
+      <ul class="loading-steps" id="loadingSteps">
+        <li data-step="0">识别语言与语气</li>
+        <li data-step="1">提取五要素</li>
+        <li data-step="2">重建结构与输出格式</li>
+      </ul>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <section class="analysis card" id="analysisPanel">
+        <div class="panel-head">
+          <div>
+            <h2>结构化解析</h2>
+            <p id="analysisMeta">从原文中识别出的五要素，可手动校正后重新生成。</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btnEditAnalysis" type="button">
+            <svg><use href="#i-edit"/></svg><span>校正解析</span>
+          </button>
+        </div>
+
+        <div class="score-row">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fill" id="scoreRing" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="score-center"><strong id="scoreValue">0</strong><span>清晰度</span></div>
+          </div>
+          <div class="score-copy">
+            <div class="score-title"><span id="scoreVerdict">待解析</span><span class="badge badge-soft" id="scoreDelta"></span></div>
+            <p id="scoreNote">优化后会给出可执行的改进建议。</p>
+            <div class="quality-bars" id="qualityBars"></div>
+          </div>
+        </div>
+
+        <div class="field-grid" id="fieldGrid"></div>
+
+        <div class="issues" id="issuesWrap">
+          <div class="issues-head"><svg><use href="#i-info"/></svg><span>值得补强</span></div>
+          <ul id="issuesList"></ul>
+        </div>
+      </section>
+
+      <section class="result card" id="resultPanel">
+        <div class="panel-head result-head">
+          <div>
+            <div class="result-title"><h2>优化结果</h2><span class="mode-pill" id="resultMode" hidden>保真改写</span></div>
+            <p id="resultSubtitle">保留原意、语气与语言，只补结构、上下文和可执行细节。</p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-ghost btn-sm" id="btnCopy" type="button"><svg><use href="#i-copy"/></svg><span>复制</span></button>
+            <div class="menu-wrap">
+              <button class="btn btn-ghost btn-sm" id="btnExport" type="button" aria-haspopup="true" aria-expanded="false">
+                <svg><use href="#i-download"/></svg><span>导出</span><svg class="chev"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="menu" id="exportMenu" hidden role="menu">
+                <button type="button" data-export="md" role="menuitem"><svg><use href="#i-file"/></svg><span>Markdown<em>.md</em></span></button>
+                <button type="button" data-export="json" role="menuitem"><svg><use href="#i-code"/></svg><span>JSON 数据<em>.json</em></span></button>
+                <button type="button" data-export="txt" role="menuitem"><svg><use href="#i-list"/></svg><span>纯文本<em>.txt</em></span></button>
+                <button type="button" data-export="print" role="menuitem"><svg><use href="#i-print"/></svg><span>打印 / PDF<em>⌘P</em></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="version-bar">
+          <div class="version-timeline" id="versionTimeline"></div>
+          <div class="version-note" id="versionNote"></div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="结果视图">
+          <button type="button" class="tab active" data-tab="preview" role="tab" aria-selected="true">优化版</button>
+          <button type="button" class="tab" data-tab="diff" role="tab" aria-selected="false">原文对比</button>
+          <button type="button" class="tab" data-tab="changes" role="tab" aria-selected="false">变更说明</button>
+        </div>
+
+        <div class="tab-pane active" data-pane="preview">
+          <div class="preview-meter">
+            <span class="meter-item"><b id="statCoverage">—</b> 原意覆盖</span>
+            <span class="meter-item"><b id="statChars">—</b> 字符</span>
+            <span class="meter-item"><b id="statFields">—</b> 要素完整度</span>
+            <span class="meter-note" id="statNote"></span>
+          </div>
+          <div class="prompt-body" id="promptBody"></div>
+        </div>
+
+        <div class="tab-pane" data-pane="diff">
+          <div class="diff-toolbar">
+            <label>对比 <select id="diffFrom"></select></label>
+            <svg class="diff-arrow"><use href="#i-arrow"/></svg>
+            <label><select id="diffTo"></select></label>
+            <span class="diff-legend"><i class="lg-del"></i>删除 / 改写 <i class="lg-ins"></i>新增 / 补充</span>
+          </div>
+          <div class="diff-stats" id="diffStats"></div>
+          <div class="diff-panes">
+            <div class="diff-pane">
+              <div class="diff-pane-head"><span id="diffLeftTitle">原文</span><small id="diffLeftStat"></small></div>
+              <pre class="diff-pre" id="diffLeft"></pre>
+            </div>
+            <div class="diff-pane">
+              <div class="diff-pane-head"><span id="diffRightTitle">优化版</span><small id="diffRightStat"></small></div>
+              <pre class="diff-pre" id="diffRight"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" data-pane="changes">
+          <div class="changes-grid">
+            <div class="change-col">
+              <h3><span class="dot dot-rose"></span>删除与改写</h3>
+              <ul id="changesRemoved" class="change-list"></ul>
+            </div>
+            <div class="change-col">
+              <h3><span class="dot dot-teal"></span>新增与补充</h3>
+              <ul id="changesAdded" class="change-list"></ul>
+            </div>
+          </div>
+          <div class="redundancy">
+            <h3>原文清理</h3>
+            <div id="redundancyList" class="redundancy-list"></div>
+          </div>
+        </div>
+
+        <div class="result-foot">
+          <div class="foot-hint"><svg><use href="#i-info"/></svg><span>继续优化会把当前版本作为新输入，重新解析并保留版本记录。</span></div>
+          <div class="foot-actions">
+            <button class="btn btn-ghost" id="btnCopyBottom" type="button"><svg><use href="#i-copy"/></svg><span>复制</span></button>
+            <button class="btn btn-secondary" id="btnContinue" type="button"><svg><use href="#i-refresh"/></svg><span>基于此版继续优化</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div class="empty-grid">
+        <article><span class="step-no">01</span><h3>粘贴原始需求</h3><p>一句话、一段语音转写、零散要点都行。工坊先做去噪：问候、口头禅、重复句会被清理。</p></article>
+        <article><span class="step-no">02</span><h3>确认五要素</h3><p>目标、范围、受众、约束与输出格式逐项展示；明确的标「明确」，推断的标「推断」，缺失的标「未提供」。</p></article>
+        <article><span class="step-no">03</span><h3>对照、迭代、导出</h3><p>逐词查看改动，在优化版上继续优化形成 V2/V3，最后导出 Markdown、JSON 或直接打印。</p></article>
+      </div>
+      <div class="empty-note"><svg><use href="#i-spark"/></svg><span>所有解析与生成都在浏览器内完成，刷新后历史仍保留在本机。</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>提示词工坊 <b id="appVersion">v1.2.1</b></span>
+    <span class="footer-dot">·</span>
+    <span id="runtimeBadge">本地版</span>
+    <span class="footer-dot">·</span>
+    <span>本地优先 · 无需联网</span>
+    <span class="footer-dot">·</span>
+    <span>用 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速生成</span>
+    <span class="footer-dot">·</span>
+    <button class="footer-link" id="btnAbout" type="button">关于与隐私</button>
+  </footer>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="historyDrawer" aria-label="历史记录" aria-hidden="true">
+  <div class="drawer-head">
+    <div><h2>历史记录</h2><p>只保存在这台设备的浏览器里，最多 20 条。</p></div>
+    <button class="icon-btn" id="btnCloseHistory" type="button" aria-label="关闭历史记录"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="historyList"></div>
+  <div class="drawer-foot">
+    <button class="btn btn-quiet btn-sm" id="btnClearHistory" type="button"><svg><use href="#i-trash"/></svg><span>清空历史</span></button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="examplesModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="examplesTitle">
+    <div class="modal-head"><div><h2 id="examplesTitle">挑一个起点</h2><p>示例只用于填充输入框，不会自动提交。</p></div><button class="icon-btn" data-close="examplesModal" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+    <div class="example-grid" id="exampleGrid"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="analysisModal" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="analysisTitle">
+    <div class="modal-head"><div><h2 id="analysisTitle">校正结构化解析</h2><p>改完保存后，会基于当前解析生成一个新版本，原版本保留。</p></div><button class="icon-btn" data-close="analysisModal" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+    <form id="analysisForm" class="modal-body analysis-form">
+      <div class="form-grid">
+        <label class="field span-2"><span>核心目标</span><textarea id="editGoal" rows="2"></textarea></label>
+        <label class="field"><span>任务范围 · 主题</span><input id="editScope" type="text" /></label>
+        <label class="field"><span>任务范围 · 包含</span><input id="editIncludes" type="text" placeholder="用顿号或逗号分隔" /></label>
+        <label class="field"><span>任务范围 · 不包含</span><input id="editExcludes" type="text" placeholder="用顿号或逗号分隔" /></label>
+        <label class="field"><span>目标受众</span><input id="editAudience" type="text" /></label>
+        <label class="field span-2"><span>约束条件</span><textarea id="editConstraints" rows="4" placeholder="每行一条；前缀「偏好：」表示软约束"></textarea></label>
+        <label class="field"><span>输出形式</span><input id="editForm" type="text" /></label>
+        <label class="field"><span>输出结构</span><input id="editStructure" type="text" /></label>
+        <label class="field"><span>输出长度</span><input id="editLength" type="text" /></label>
+        <label class="field"><span>角色设定</span><input id="editRole" type="text" /></label>
+        <label class="field"><span>语气</span><span class="select-wrap"><select id="editTone"><option value="keep">保持原语气</option><option value="neutral">中性</option><option value="formal">正式</option><option value="casual">口语化</option></select><svg><use href="#i-chevron"/></svg></span></label>
+      </div>
+    </form>
+    <div class="modal-foot">
+      <span class="modal-hint">解析是启发式的，你的判断优先。</span>
+      <div><button class="btn btn-ghost" data-close="analysisModal" type="button">取消</button><button class="btn btn-primary" id="btnSaveAnalysis" type="button"><svg><use href="#i-check"/></svg><span>保存并生成新版本</span></button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="aboutModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-head"><div><h2 id="aboutTitle">关于与隐私</h2><p>版本、运行环境与本地数据说明。</p></div><button class="icon-btn" data-close="aboutModal" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+    <div class="modal-body about-body">
+      <div class="about-hero">
+        <span class="about-mark"><svg><use href="#i-spark"/></svg></span>
+        <div><strong>提示词工坊</strong><span>Prompt Atelier</span></div>
+        <b class="about-version" id="aboutVersion">v1.2.1</b>
+      </div>
+      <p class="about-lead">把口语化需求拆成目标、范围、受众、约束与输出格式，再生成结构清晰、可直接执行的提示词。解析与生成全部在本机完成。</p>
+      <dl class="about-facts">
+        <div><dt>版本</dt><dd id="aboutVersionLine">1.2.1</dd></div>
+        <div><dt>运行环境</dt><dd id="aboutRuntime">Web 版</dd></div>
+        <div><dt>数据</dt><dd>不上传、无账号、无广告</dd></div>
+        <div><dt>许可</dt><dd>MIT · Electron / Chromium</dd></div>
+      </dl>
+      <div class="privacy-box" id="privacyBox">
+        <h3>隐私与数据</h3>
+        <ul>
+          <li>原始提示词、优化结果、版本与历史只保存在本机浏览器存储中，不会发送到任何服务器。</li>
+          <li>桌面版只在 <code>%APPDATA%\PromptAtelier</code> 写入窗口位置、运行日志与本地存储；日志不包含提示词正文。</li>
+          <li>应用不申请摄像头、麦克风、定位、通讯录等权限；仅在导出时调用系统文件保存对话框，仅在复制时写入剪贴板。</li>
+          <li>卸载时默认保留本地历史，便于重装恢复；可在应用内清空历史，或手动删除上述目录。</li>
+        </ul>
+      </div>
+      <p class="about-note">详细说明见随应用发布的《隐私政策》。应用不接入统计分析、广告或第三方账号 SDK。</p>
+    </div>
+    <div class="modal-foot">
+      <span class="modal-hint">诊断信息不包含提示词正文。</span>
+      <div>
+        <button class="btn btn-ghost btn-sm" id="btnOpenLogs" type="button" hidden><svg><use href="#i-file"/></svg><span>打开日志目录</span></button>
+        <button class="btn btn-ghost btn-sm" id="btnCopyDiagnostics" type="button"><svg><use href="#i-copy"/></svg><span>复制诊断信息</span></button>
+        <button class="btn btn-primary" data-close="aboutModal" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>
+<div class="print-area" id="printArea" aria-hidden="true"></div>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>提示词工坊 Prompt Atelier · 把随口一句，打磨成能直接执行的提示词</title>
+<meta name="description" content="本地优先的提示词整理工具：自动拆出目标、范围、受众、约束与输出格式，生成清晰可执行的版本，支持对比、迭代与导出。">
+<link rel="icon" href="assets/icon-128.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="assets/icon-128.png" alt=""><span>提示词工坊<small>PROMPT ATELIER</small></span></a>
+  <nav><a href="#features">能力</a><a href="#download">下载</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="support.html">支持</a></nav>
+</div></header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>本地解析 · 不上传 · 无账号</span>
+      <h1>把随口一句，<br><em>打磨成能直接执行的提示词。</em></h1>
+      <p class="lead">自动拆出核心目标、任务范围、目标受众、约束条件与期望输出；保留原意与语气，再生成结构清晰、可直接使用的版本。标准优化与保真改写两种模式，适配从创意写作到公文通知的不同场景。</p>
+      <div class="actions">
+        <a class="btn primary" href="#download">下载 Windows 版</a>
+        <a class="btn" href="support.html">查看使用说明</a>
+      </div>
+      <p style="margin-top:16px;color:var(--muted);font-size:12px">v1.2.1 · Windows 10/11 x64 · 安装版 / 便携版 / 免安装目录</p>
+    </div>
+    <div>
+      <img class="preview" src="assets/prompt-atelier-home-1920x1080.png" alt="提示词工坊界面：原始提示词、结构化解析与优化结果">
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="grid">
+      <div class="card"><h3>五要素解析</h3><p>目标、范围、受众、约束、输出，一眼看清提示词到底缺什么。</p></div>
+      <div class="card"><h3>标准 + 保真</h3><p>标准模式补结构；保真模式只改写表达，自动生成意图账本、信息缺口与验收清单。</p></div>
+      <div class="card"><h3>逐词对比</h3><p>原文与优化版并排对比，新增、删除、改写都有标记，不黑箱。</p></div>
+      <div class="card"><h3>版本迭代</h3><p>基于优化版继续优化，保留每个版本；也可手动校正解析后重生成。</p></div>
+      <div class="card"><h3>本地优先</h3><p>提示词只留在本机浏览器/应用存储；不调用云端模型，不上传、无广告。</p></div>
+      <div class="card"><h3>随时带走</h3><p>导出 Markdown、JSON、TXT，或直接复制、打印；历史记录可回看。</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="download">
+    <h2>下载</h2>
+    <p class="sub">推荐使用安装版；便携版适合放在 U 盘或临时机器。所有产物均为 x64，不支持 32 位 Windows。</p>
+    <table>
+      <thead><tr><th>文件</th><th>用途</th><th>大小</th><th>校验</th></tr></thead>
+      <tbody>
+        <tr><td><a href="downloads/PromptAtelier-Setup-1.2.1-x64.exe">PromptAtelier-Setup-1.2.1-x64.exe</a></td><td>NSIS 安装版，每用户安装，可改目录</td><td>约 106 MB</td><td><code>SHA256SUMS-1.2.1.txt</code></td></tr>
+        <tr><td><a href="downloads/PromptAtelier-Portable-1.2.1-x64.exe">PromptAtelier-Portable-1.2.1-x64.exe</a></td><td>单文件便携版，无需安装</td><td>约 106 MB</td><td><code>SHA256SUMS-1.2.1.txt</code></td></tr>
+        <tr><td><a href="downloads/SHA256SUMS-1.2.1.txt">SHA256SUMS-1.2.1.txt</a></td><td>三个产物的 SHA-256 校验值</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <p class="notice">当前构建尚未使用受信任的代码签名证书，Windows 可能显示“未知发布者”或 SmartScreen 提示。校验哈希后再运行；正式上架前应由发行主体完成签名。若你只需要网页版，可直接打开应用目录中的 <code>index.html</code>，无需下载。</p>
+  </section>
+
+  <section class="wrap section">
+    <h2>它不会做什么</h2>
+    <p class="sub">把边界写清楚，比堆卖点更重要。</p>
+    <ul style="color:var(--muted);line-height:1.9">
+      <li>不调用云端大模型，不把你的提示词发到任何服务器。</li>
+      <li>不保证生成内容的事实正确性；它整理的是提示词，不是事实核查器。</li>
+      <li>不替代你的判断。优化版仍需要你确认意图、边界与最终措辞。</li>
+      <li>不提供团队协作、云同步或账号体系；这些不在 1.2.1 范围内。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap">
+  提示词工坊 Prompt Atelier · v1.2.1 · 本地优先 · 不上传、无账号、无广告 · <a href="privacy.html">隐私政策</a> · <a href="terms.html">服务条款</a> · <a href="support.html">支持</a>
+</div></footer>
+</body>
+</html>

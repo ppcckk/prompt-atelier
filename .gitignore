@@ -1,0 +1,5 @@
+node_modules/
+dist/
+_install-test*/
+*.log
+.DS_Store

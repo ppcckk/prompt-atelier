@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <!--
+    TEMPLATE ONLY.
+    Identity Name and Publisher must match Partner Center and the signing certificate.
+    Do not submit with CN=Prompt Atelier unless that is genuinely your certificate subject.
+  -->
+  <Identity
+    Name="PromptAtelier"
+    Publisher="CN=Prompt Atelier"
+    Version="1.2.1.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>提示词工坊</DisplayName>
+    <PublisherDisplayName>Prompt Atelier</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>本地优先的提示词整理工具：解析目标、范围、受众、约束与输出格式。</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily
+      Name="Windows.Desktop"
+      MinVersion="10.0.17763.0"
+      MaxVersionTested="10.0.22621.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="zh-CN" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="PromptAtelier.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="提示词工坊"
+        Description="把随口一句，打磨成能直接执行的提示词。"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

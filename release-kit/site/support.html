@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>支持 · 提示词工坊 Prompt Atelier</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="assets/icon-128.png" alt=""><span>提示词工坊<small>PROMPT ATELIER</small></span></a>
+  <nav><a href="index.html">首页</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="support.html">支持</a></nav>
+</div></header>
+<main class="doc">
+  <h1>支持与反馈</h1>
+  <p class="meta">适用版本 1.2.1 · Windows 10/11 x64、现代浏览器</p>
+  <p>遇到问题前，请先确认你使用的是最新版本，并尝试清除浏览器缓存或重启应用。应用内的“关于与隐私 → 复制诊断信息”会生成不含提示词正文的环境信息，可直接附在邮件中。</p>
+
+  <h2>联系</h2>
+  <p>邮箱：<a href="mailto:promptatelier@outlook.com">promptatelier@outlook.com</a><br>
+  建议主题格式：<code>[Prompt Atelier] 版本 + 问题摘要</code></p>
+
+  <h2>常见问题</h2>
+  <h3>优化结果为什么没有变长？</h3>
+  <p>标准模式只补充缺失的结构与可执行细节；保真模式只改写表达，不扩写。原文已经很完整时，结果可能接近原文。</p>
+  <h3>历史记录存在哪里？</h3>
+  <p>网页版在浏览器 <code>localStorage</code>；桌面版在应用的 Chromium 用户数据目录。卸载桌面版默认保留 <code>%APPDATA%\PromptAtelier</code>，可手动删除。</p>
+  <h3>为什么 Windows 提示“未知发布者”？</h3>
+  <p>当前安装包未使用受信任的代码签名证书。签名需要 CA 审核，属于发行主体事项；不影响本地运行，但会触发 SmartScreen 提示。</p>
+  <h3>网页版能离线用吗？</h3>
+  <p>直接打开 <code>index.html</code> 即可离线使用；当前未注册 Service Worker，因此不具备完整的 PWA 安装/离线缓存体验。</p>
+  <h3>会上传我的提示词吗？</h3>
+  <p>不会。解析与优化全部在本地完成，应用不调用云端模型，也没有账号系统。</p>
+
+  <h2>报告安全问题时请提供</h2>
+  <ul>
+    <li>应用版本与运行方式（安装版/便携版/网页版）；</li>
+    <li>操作系统版本与位数；</li>
+    <li>复现步骤、预期结果、实际结果；</li>
+    <li>不含提示词正文的截图或日志片段。</li>
+  </ul>
+</main>
+<footer class="footer"><div class="wrap">提示词工坊 Prompt Atelier · <a href="privacy.html">隐私政策</a> · <a href="index.html">返回首页</a></div></footer>
+</body>
+</html>

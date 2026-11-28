@@ -1,0 +1,86 @@
+{
+  "name": "prompt-atelier",
+  "productName": "PromptAtelier",
+  "version": "1.2.1",
+  "private": true,
+  "description": "提示词工坊：把口语化需求拆成五要素，生成结构清晰、可直接执行的提示词。本地运行，不上传原文。",
+  "author": {
+    "name": "Prompt Atelier"
+  },
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node server.js --open",
+    "test": "node tests/engine.test.js",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "44.3.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.promptatelier.app",
+    "productName": "PromptAtelier",
+    "copyright": "Copyright © 2026 Prompt Atelier",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "assets/**/*",
+      "electron/**/*",
+      "package.json",
+      "LICENSE",
+      "PRIVACY.md",
+      "THIRD-PARTY-NOTICES.md"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "rfc3161TimeStampServer": "http://timestamp.digicert.com",
+      "requestedExecutionLevel": "asInvoker",
+      "legalTrademarks": "Prompt Atelier",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "提示词工坊",
+      "uninstallDisplayName": "提示词工坊 ${version}",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "license": "build/license.txt",
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "language": "2052",
+      "artifactName": "PromptAtelier-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PromptAtelier-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}

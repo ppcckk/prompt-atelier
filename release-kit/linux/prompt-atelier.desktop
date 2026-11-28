@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Prompt Atelier
+Name[zh_CN]=提示词工坊
+GenericName=Prompt Optimizer
+GenericName[zh_CN]=提示词优化工具
+Comment=Local prompt structuring and optimization tool
+Comment[zh_CN]=本地提示词结构化与优化工具
+Exec=prompt-atelier %U
+Icon=prompt-atelier
+Terminal=false
+Categories=Utility;Office;TextTools;
+Keywords=prompt;writing;productivity;AI;
+StartupNotify=true
+StartupWMClass=PromptAtelier

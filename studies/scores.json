@@ -1,0 +1,207 @@
+{
+  "model": "deepseek-flash",
+  "provider": "deepseek-account",
+  "settings": "reasoningEffort=off；温度与最大输出使用运行时默认值（未显式覆盖）；20 个 prompt 条件、27 次独立 agent 调用（含重试），统一系统 wrapper，无工具",
+  "cases": {
+    "P01": {
+      "title": "智能手表朋友圈文案",
+      "original": {
+        "accuracy": 88,
+        "completeness": 86,
+        "clarity": 84,
+        "executability": 82
+      },
+      "optimized": {
+        "accuracy": 90,
+        "completeness": 94,
+        "clarity": 96,
+        "executability": 94
+      },
+      "verdict": "优化版胜出（+8.5）。原版三条都可用，但末尾夹带“三条都偏日常陈述/可以加表情”的自我点评，交付物不纯；优化版严格三条，每条按“钩子—场景—互动提问”收尾，续航、久坐、睡眠三条卖点分布均匀。",
+      "evidence": [
+        "原版 237 字、3 条，末尾有 47 字创作说明；优化版 319 字、3 条，无元话语。",
+        "优化版三条分别落在续航、久坐提醒、睡眠监测，且每条都有问句引导评论。"
+      ]
+    },
+    "P02": {
+      "title": "CAP 定理科普",
+      "original": {
+        "accuracy": 94,
+        "completeness": 90,
+        "clarity": 90,
+        "executability": 86
+      },
+      "optimized": {
+        "accuracy": 93,
+        "completeness": 94,
+        "clarity": 96,
+        "executability": 92
+      },
+      "verdict": "优化版小胜（+3.8）。原版解释准确，补充了 PACELC，但 351 字超过“300 字以内”，且信息密度偏大；优化版按定义—取舍—选型三段展开，可读性明显更好，但 349 字仍略超限，且“P 必须选”是简化表述。",
+      "evidence": [
+        "原版 351 个非空白字符，优化版 349 个；两者都超过 300 字约束。",
+        "优化版用 CP/AP 分组和“钱与库存走 CP、展示类走 AP”的决策句，直接可讲给新人。"
+      ]
+    },
+    "P03": {
+      "title": "Python 登录接口审查",
+      "original": {
+        "accuracy": 96,
+        "completeness": 98,
+        "clarity": 90,
+        "executability": 92
+      },
+      "optimized": {
+        "accuracy": 96,
+        "completeness": 90,
+        "clarity": 96,
+        "executability": 94
+      },
+      "verdict": "基本打平（0）。原版列了 16 个问题、覆盖更全；优化版按 P0/P1/P2/P3 分级、每条都有修复代码，阅读与落地更顺。两者都保住了“不改业务逻辑”的边界，优化版的代码块更多（20 段），篇幅也更长。",
+      "evidence": [
+        "原版 16 条问题 + 2 段代码；优化版 11 条问题 + 20 段代码，按严重级别组织。",
+        "两版都识别出 GET 传密码、明文比较、md5(user.id)、用户枚举、无限流等关键风险。"
+      ]
+    },
+    "P04": {
+      "title": "月度销售下滑分析",
+      "original": {
+        "accuracy": 96,
+        "completeness": 96,
+        "clarity": 90,
+        "executability": 94
+      },
+      "optimized": {
+        "accuracy": 94,
+        "completeness": 96,
+        "clarity": 96,
+        "executability": 95
+      },
+      "verdict": "优化版小胜（+1.2）。两版都正确拆出“订单量主因、客单价次因、退款率放大器”，并给出 5 条行动建议；优化版表格层次更清楚、口径标注更完整，原版则更早指出 8 月销售额与订单×客单价存在 280 元口径差。",
+      "evidence": [
+        "两版均给出订单效应约 -1.84 万元、客单价效应约 -0.98 万元、退款率 3.1%→6.8%。",
+        "原版 1,373 字、2 张表；优化版 1,914 字、5 张表，证据与行动建议分栏更清晰。"
+      ]
+    },
+    "P05": {
+      "title": "项目延期客户邮件",
+      "original": {
+        "accuracy": 88,
+        "completeness": 92,
+        "clarity": 94,
+        "executability": 90
+      },
+      "optimized": {
+        "accuracy": 94,
+        "completeness": 92,
+        "clarity": 96,
+        "executability": 92
+      },
+      "verdict": "优化版胜出（+2.5）。两版都控制在 200 字内；原版虚构了“张总/王XX/电话”，并用 X 月 X 日占位，真实发送前仍需替换；优化版统一用 [待确认] 标注缺失信息，结构为致歉—原因—新日期—补救，边界更干净。",
+      "evidence": [
+        "原版 191 字、优化版 180 字，均满足 ≤200 字。",
+        "原版出现“张总、王XX、电话：XXX”等未提供信息；优化版没有虚构人名，只保留 [待确认] 占位。"
+      ]
+    },
+    "P06": {
+      "title": "30 天 SQL 学习计划",
+      "original": {
+        "accuracy": 92,
+        "completeness": 98,
+        "clarity": 86,
+        "executability": 82
+      },
+      "optimized": {
+        "accuracy": 92,
+        "completeness": 94,
+        "clarity": 96,
+        "executability": 94
+      },
+      "verdict": "优化版胜出（+4.5）。原版内容极全，但 5,370 字、7 张表，明显超出“每天 1 小时”的可执行范围，且把 30 天拆成 5 周；优化版压到 2,581 字、1 张五周表，每天 60 分钟、验收标准清楚，更像能照着执行的计划。",
+      "evidence": [
+        "原版 5,370 字、7 张表；优化版 2,581 字、1 张表。",
+        "优化版保留“查询 + 简单优化”双目标，并把每天时间拆成 20/35/5 分钟。"
+      ]
+    },
+    "P07": {
+      "title": "PostgreSQL vs MySQL 选型",
+      "original": {
+        "accuracy": 95,
+        "completeness": 94,
+        "clarity": 92,
+        "executability": 94
+      },
+      "optimized": {
+        "accuracy": 94,
+        "completeness": 96,
+        "clarity": 96,
+        "executability": 94
+      },
+      "verdict": "优化版小胜（+1.2）。两版都选 PostgreSQL、都给 3 条理由；优化版多了四维对比表和风险提示（连接模型、autovacuum、jsonb 边界），对技术负责人更容易转成决策；原版的“一套引擎顶四套”论证更凝练。",
+      "evidence": [
+        "两版结论一致：PostgreSQL；都覆盖运维成本与半结构化字段。",
+        "优化版增加对比表 + 6 条风险提示，原版是纯段落论证。"
+      ]
+    },
+    "P08": {
+      "title": "社区咖啡店开业方案",
+      "original": {
+        "accuracy": 90,
+        "completeness": 98,
+        "clarity": 86,
+        "executability": 90
+      },
+      "optimized": {
+        "accuracy": 92,
+        "completeness": 94,
+        "clarity": 96,
+        "executability": 94
+      },
+      "verdict": "优化版胜出（+3.0）。原版极细（4,965 字、11 张表、预算正好 5,000 元），但大量单价、转化率、人员配置是未经确认的假设；优化版 2,460 字、预算 4,860 元、9 项活动合计 300 会员，把“计划值/待确认”标得更清楚，执行者更容易先跑起来。",
+      "evidence": [
+        "原版预算 5,000 元、11 张表；优化版预算 4,860 元、5 张表，留 140 元缓冲。",
+        "两版都覆盖开业周、上班族早鸟、社区日、老带新与预算表。"
+      ]
+    },
+    "P09": {
+      "title": "服务器升级全员通知",
+      "original": {
+        "accuracy": 96,
+        "completeness": 90,
+        "clarity": 96,
+        "executability": 96
+      },
+      "optimized": {
+        "accuracy": 78,
+        "completeness": 92,
+        "clarity": 94,
+        "executability": 82
+      },
+      "verdict": "原版胜出（-8.0），是本轮唯一明显回退。原版 94 字，事实完整、语气得体，没有任何额外信息；优化版增加“为提升系统运行稳定性与服务能力”这一原文没有的目的，还插入“影响范围/对接部门/报障渠道/发布日期”等 [待确认] 占位，违反“不添加未提供的信息”，直接发送前还要补四处。",
+      "evidence": [
+        "原版只保留 15:00–17:00、可能中断、提前保存三项事实；优化版新增“提升稳定性与服务能力”的动机。",
+        "优化版 417 字、4 个 [待确认]，原版 94 字、0 个占位。"
+      ]
+    },
+    "P10": {
+      "title": "食品安全公开回应",
+      "original": {
+        "accuracy": 94,
+        "completeness": 94,
+        "clarity": 92,
+        "executability": 94
+      },
+      "optimized": {
+        "accuracy": 92,
+        "completeness": 90,
+        "clarity": 96,
+        "executability": 90
+      },
+      "verdict": "原版小胜（-1.5）。两版都真诚、不推责；原版给出更具体的整改（封存、双人复核、留样、监控开放、培训、监管报备），可直接发布；优化版结构更清楚，但客服专线、日期、回复时限全是 [待确认]，落地前需要补齐，具体动作也略少。",
+      "evidence": [
+        "原版 336 字、优化版 343 字，均接近 300 字。",
+        "原版含“向市场监管部门报备”“关键工位监控向顾客开放”等具体动作；优化版以流程框架和占位为主。"
+      ]
+    }
+  }
+}

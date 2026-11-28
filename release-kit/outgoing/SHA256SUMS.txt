@@ -1,0 +1,2 @@
+843c1a4e96687873c7b8a89f73840f23739fec396deb1b4b79f944e4bf3eaaaa  PromptAtelier-Setup-1.2.1-x64.exe
+da3251baea932ffa8a1272bbfb015b5867b1c4080ee001ab7bd2042759cf0d6f  PromptAtelier-Portable-1.2.1-x64.exe

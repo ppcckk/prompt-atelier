@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>隐私政策 · 提示词工坊 Prompt Atelier</title>
+<meta name="description" content="提示词工坊的隐私政策：本地处理、不上传提示词、无账号、无广告、无分析 SDK。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><img src="assets/icon-128.png" alt=""><span>提示词工坊<small>PROMPT ATELIER</small></span></a>
+  <nav><a href="index.html">首页</a><a href="privacy.html">隐私</a><a href="terms.html">条款</a><a href="support.html">支持</a></nav>
+</div></header>
+
+<main class="doc">
+  <h1>隐私政策</h1>
+  <p class="meta">生效日期：2026-11-25 · 版本 1.2.1 · 适用产品：提示词工坊 Prompt Atelier（Windows 桌面版与静态网页版）</p>
+
+  <p>提示词工坊是一款<strong>本地优先</strong>的提示词整理工具。你的提示词、优化结果与版本历史默认只保存在当前设备的浏览器存储中，不会上传到我们的服务器。我们没有账号系统，不收集广告标识符，也不接入分析 SDK。</p>
+
+  <h2>1. 我们处理哪些数据</h2>
+  <table>
+    <thead><tr><th>数据</th><th>用途</th><th>存放位置</th><th>是否上传</th></tr></thead>
+    <tbody>
+      <tr><td>你输入的原始提示词、优化结果、版本历史</td><td>在本机完成解析、优化、对比与导出</td><td>浏览器 <code>localStorage</code>（桌面版位于应用用户数据目录内的 Chromium 配置）</td><td>否</td></tr>
+      <tr><td>主题偏好、窗口大小与位置</td><td>恢复上次界面状态</td><td>浏览器 <code>localStorage</code>；桌面版另存 <code>window-state.json</code></td><td>否</td></tr>
+      <tr><td>运行日志</td><td>排查启动/渲染异常</td><td>桌面版 <code>%APPDATA%\PromptAtelier\logs\main.log</code></td><td>否</td></tr>
+      <tr><td>你主动导出的 Markdown/JSON/TXT 文件</td><td>把结果带到别处使用</td><td>你选择的本地路径</td><td>否</td></tr>
+    </tbody>
+  </table>
+  <p>提示词正文<strong>不会写入</strong>运行日志。日志只记录窗口、启动、渲染进程异常等事件，并在约 2 MB 时轮转。</p>
+
+  <h2>2. 我们不做什么</h2>
+  <ul>
+    <li>不把提示词或优化结果发送到任何服务器，不调用云端大模型。</li>
+    <li>不要求注册、登录，不收集手机号、邮箱、通讯录、定位、摄像头或麦克风。</li>
+    <li>不接入广告、统计、崩溃上报或第三方追踪 SDK。</li>
+    <li>不读取剪贴板，除非你主动点击“复制”；复制内容只写入系统剪贴板。</li>
+  </ul>
+
+  <h2>3. 桌面版权限</h2>
+  <p>应用只在以下场景请求系统能力：</p>
+  <ul>
+    <li><strong>保存/导出</strong>：调用系统“另存为”对话框，把你主动导出的文件写到所选路径。</li>
+    <li><strong>打印</strong>：调用系统打印对话框，由你确认后打印。</li>
+    <li><strong>打开日志目录</strong>：仅在你点击“打开日志目录”时打开文件管理器。</li>
+    <li><strong>剪贴板</strong>：仅在你点击“复制”时写入；应用不会读取剪贴板历史。</li>
+  </ul>
+  <p>应用不请求摄像头、麦克风、定位、通讯录、蓝牙或 USB 权限。权限请求处理器只允许 <code>clipboard-sanitized-write</code>，其他请求会被拒绝。</p>
+
+  <h2>4. 数据保留与删除</h2>
+  <ul>
+    <li>历史记录默认最多保留 20 条，保存在当前浏览器/应用配置中；可在应用内清空历史。</li>
+    <li>卸载桌面版时，安装目录与快捷方式会被删除；<code>%APPDATA%\PromptAtelier</code> 默认保留，便于覆盖安装恢复。你可以手动删除该目录以彻底清除本地数据。</li>
+    <li>网页版数据由浏览器管理；清除站点数据即可删除。</li>
+    <li>导出的文件由你自行保管，我们不保留副本。</li>
+  </ul>
+
+  <h2>5. 第三方组件</h2>
+  <p>桌面版使用 Electron（MIT）、Chromium（BSD）与 Node.js（MIT）构建。它们不向本项目回传提示词。安装包内的第三方许可文本见 <code>THIRD-PARTY-NOTICES.md</code>。网页版不使用第三方字体、统计或 CDN；字体来自操作系统。</p>
+
+  <h2>6. 未成年人</h2>
+  <p>本产品是通用效率工具，不面向未满 14 周岁的儿童设计，也不主动收集儿童个人信息。若监护人发现儿童在无监护下使用，可删除本地数据或联系我们。</p>
+
+  <h2>7. 你的权利</h2>
+  <p>由于数据默认只在本机，你可以直接查看、导出、修改或删除。若你通过邮件联系我们，我们会在合理期限内答复；我们不会要求你提供提示词正文来证明身份。</p>
+
+  <h2>8. 安全</h2>
+  <p>桌面版启用上下文隔离、禁用 Node 集成、渲染进程沙箱、CSP 与单实例锁；自定义 <code>app://</code> 协议只读取应用目录内文件。任何本地应用都无法承诺绝对安全，请勿在公共电脑上保留敏感提示词。</p>
+
+  <h2>9. 政策更新</h2>
+  <p>若数据处理方式发生实质变化，我们会更新本页并修改生效日期；重大变化会在应用“关于与隐私”中提示。继续使用即表示你接受更新后的政策。</p>
+
+  <h2>10. 联系我们</h2>
+  <p>隐私相关事项：<a href="mailto:promptatelier@outlook.com">promptatelier@outlook.com</a><br>
+  支持与问题反馈：<a href="support.html">支持页</a></p>
+
+  <p class="notice">说明：本页是随应用与安装包分发的隐私政策文本。提交应用商店时，请把本页部署到可公开访问的 HTTPS 地址，并在商店表单中填写该 URL；仓库内不伪造公网域名。</p>
+</main>
+
+<footer class="footer"><div class="wrap">提示词工坊 Prompt Atelier · 本地优先 · 不上传、无账号、无广告 · <a href="index.html">返回首页</a></div></footer>
+</body>
+</html>

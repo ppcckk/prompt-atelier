@@ -1,0 +1,3000 @@
+/* ===== FILE: index.html ===== */
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>提示词工坊 · Prompt Atelier</title>
+<meta name="description" content="把随手写的提示词拆成目标、范围、受众、约束与输出格式，并生成更清晰、可执行的版本。本地运行，原文对照，支持版本迭代与导出。" />
+<meta name="theme-color" content="#07090d" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png" />
+<link rel="apple-touch-icon" href="assets/icon-192.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M18 15c2 .6 3.2 2.3 3.6 5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-2.9 7.7-7 9.5-4.1-1.8-7-5.1-7-9.5V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V7l-4-4z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 21h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14 5l2-2"/><path d="M20 20v-4h-4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-diff" viewBox="0 0 24 24"><path d="M6 3v18M18 3v18"/><path d="M6 8h5M6 16h5M13 12h5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r="0.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="4" y="9" width="16" height="8" rx="2"/><path d="M8 17h8v4H8z"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6L2 12l6 6"/><path d="M16 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="提示词工坊首页">
+      <span class="brand-mark"><svg><use href="#i-spark"/></svg></span>
+      <span class="brand-text">
+        <strong>提示词工坊</strong>
+        <span>PROMPT ATELIER</span>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" id="btnExamples" type="button">
+        <svg><use href="#i-list"/></svg><span>示例</span>
+      </button>
+      <button class="btn btn-ghost btn-sm" id="btnHistory" type="button">
+        <svg><use href="#i-history"/></svg><span>历史</span><span class="count" id="historyCount" hidden>0</span>
+      </button>
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="切换主题" title="切换主题">
+        <svg class="icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon-sun"><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> 本地解析 · 不上传 · 无账号</div>
+        <h1>把随口一句，<br/><em>打磨成能直接执行的提示词。</em></h1>
+        <p>自动拆出核心目标、任务范围、目标受众、约束条件与期望输出，保留原意和语气，再生成结构清晰、可直接使用的版本。</p>
+      </div>
+      <ul class="hero-points">
+        <li><svg><use href="#i-target"/></svg><div><strong>五要素解析</strong><span>目标 / 范围 / 受众 / 约束 / 输出</span></div></li>
+        <li><svg><use href="#i-diff"/></svg><div><strong>原文逐词对照</strong><span>看清改了什么、为什么改</span></div></li>
+        <li><svg><use href="#i-refresh"/></svg><div><strong>版本持续迭代</strong><span>在优化版上继续优化</span></div></li>
+      </ul>
+    </section>
+
+    <section class="composer card" id="composer">
+      <div class="composer-head">
+        <div>
+          <h2>原始提示词</h2>
+          <p>口语、零散、只有一句话都可以，越具体解析越准。</p>
+        </div>
+        <div class="composer-head-right">
+          <span class="char-count" id="charCount">0 字</span>
+          <button class="btn btn-quiet btn-xs" id="btnClear" type="button">清空</button>
+        </div>
+      </div>
+
+      <div class="textarea-wrap">
+        <textarea id="input" rows="7" spellcheck="false" placeholder="例如：帮我写一个关于智能手表的推广文案，300 字左右。目标受众是 25-35 岁的年轻上班族，语气轻松一点，不要太夸张，最好能突出续航和健康监测功能。输出要适合小红书风格。"></textarea>
+        <div class="textarea-foot">
+          <span class="kbd-hint"><kbd>Ctrl</kbd><span>+</span><kbd>Enter</kbd> 生成</span>
+          <span class="privacy"><svg><use href="#i-shield"/></svg> 内容只停留在本机浏览器</span>
+        </div>
+      </div>
+
+      <div class="examples" id="examples" aria-label="示例提示词"></div>
+
+      <div class="controls">
+        <label class="control">
+          <span class="control-label">优化模式</span>
+          <span class="select-wrap">
+            <select id="modeSel">
+              <option value="standard">标准优化</option>
+              <option value="fidelity">保真改写</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </span>
+        </label>
+        <div class="control">
+          <span class="control-label">优化强度</span>
+          <div class="segmented" id="strengthGroup" role="group" aria-label="优化强度">
+            <button type="button" data-strength="conservative">保守</button>
+            <button type="button" data-strength="standard" class="active">标准</button>
+            <button type="button" data-strength="deep">深度</button>
+          </div>
+        </div>
+        <label class="control">
+          <span class="control-label">语气</span>
+          <span class="select-wrap">
+            <select id="toneSel">
+              <option value="keep">保持原语气</option>
+              <option value="formal">更正式</option>
+              <option value="casual">更口语</option>
+              <option value="neutral">中性克制</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </span>
+        </label>
+        <label class="control">
+          <span class="control-label">语言</span>
+          <span class="select-wrap">
+            <select id="langSel">
+              <option value="auto">自动识别</option>
+              <option value="zh">中文</option>
+              <option value="en">English</option>
+            </select>
+            <svg><use href="#i-chevron"/></svg>
+          </span>
+        </label>
+        <details class="advanced">
+          <summary>高级选项 <svg><use href="#i-chevron"/></svg></summary>
+          <div class="advanced-body">
+            <label class="switch-row"><input type="checkbox" id="optRole" checked /><span class="switch"></span><span>补充角色设定</span></label>
+            <label class="switch-row"><input type="checkbox" id="optChecklist" checked /><span class="switch"></span><span>追加自检清单</span></label>
+          </div>
+        </details>
+        <button class="btn btn-primary btn-lg" id="btnOptimize" type="button">
+          <span>生成优化版</span>
+          <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+      <p class="mode-hint" id="modeHint" hidden>保真改写：只改表达，不新增事实、原因或承诺；自动附意图账本、信息缺口与验收清单。</p>
+    </section>
+
+    <section class="loading card" id="loading" hidden aria-live="polite">
+      <div class="loading-head">
+        <span class="spinner"></span>
+        <div><strong>正在打磨提示词</strong><span id="loadingNote">拆解语义结构…</span></div>
+      </div>
+      <div class="loading-track"><i id="loadingBar"></i></div>
+      <ul class="loading-steps" id="loadingSteps">
+        <li data-step="0">识别语言与语气</li>
+        <li data-step="1">提取五要素</li>
+        <li data-step="2">重建结构与输出格式</li>
+      </ul>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <section class="analysis card" id="analysisPanel">
+        <div class="panel-head">
+          <div>
+            <h2>结构化解析</h2>
+            <p id="analysisMeta">从原文中识别出的五要素，可手动校正后重新生成。</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btnEditAnalysis" type="button">
+            <svg><use href="#i-edit"/></svg><span>校正解析</span>
+          </button>
+        </div>
+
+        <div class="score-row">
+          <div class="score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fill" id="scoreRing" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="score-center"><strong id="scoreValue">0</strong><span>清晰度</span></div>
+          </div>
+          <div class="score-copy">
+            <div class="score-title"><span id="scoreVerdict">待解析</span><span class="badge badge-soft" id="scoreDelta"></span></div>
+            <p id="scoreNote">优化后会给出可执行的改进建议。</p>
+            <div class="quality-bars" id="qualityBars"></div>
+          </div>
+        </div>
+
+        <div class="field-grid" id="fieldGrid"></div>
+
+        <div class="issues" id="issuesWrap">
+          <div class="issues-head"><svg><use href="#i-info"/></svg><span>值得补强</span></div>
+          <ul id="issuesList"></ul>
+        </div>
+      </section>
+
+      <section class="result card" id="resultPanel">
+        <div class="panel-head result-head">
+          <div>
+            <div class="result-title"><h2>优化结果</h2><span class="mode-pill" id="resultMode" hidden>保真改写</span></div>
+            <p id="resultSubtitle">保留原意、语气与语言，只补结构、上下文和可执行细节。</p>
+          </div>
+          <div class="result-actions">
+            <button class="btn btn-ghost btn-sm" id="btnCopy" type="button"><svg><use href="#i-copy"/></svg><span>复制</span></button>
+            <div class="menu-wrap">
+              <button class="btn btn-ghost btn-sm" id="btnExport" type="button" aria-haspopup="true" aria-expanded="false">
+                <svg><use href="#i-download"/></svg><span>导出</span><svg class="chev"><use href="#i-chevron"/></svg>
+              </button>
+              <div class="menu" id="exportMenu" hidden role="menu">
+                <button type="button" data-export="md" role="menuitem"><svg><use href="#i-file"/></svg><span>Markdown<em>.md</em></span></button>
+                <button type="button" data-export="json" role="menuitem"><svg><use href="#i-code"/></svg><span>JSON 数据<em>.json</em></span></button>
+                <button type="button" data-export="txt" role="menuitem"><svg><use href="#i-list"/></svg><span>纯文本<em>.txt</em></span></button>
+                <button type="button" data-export="print" role="menuitem"><svg><use href="#i-print"/></svg><span>打印 / PDF<em>⌘P</em></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="version-bar">
+          <div class="version-timeline" id="versionTimeline"></div>
+          <div class="version-note" id="versionNote"></div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="结果视图">
+          <button type="button" class="tab active" data-tab="preview" role="tab" aria-selected="true">优化版</button>
+          <button type="button" class="tab" data-tab="diff" role="tab" aria-selected="false">原文对比</button>
+          <button type="button" class="tab" data-tab="changes" role="tab" aria-selected="false">变更说明</button>
+        </div>
+
+        <div class="tab-pane active" data-pane="preview">
+          <div class="preview-meter">
+            <span class="meter-item"><b id="statCoverage">—</b> 原意覆盖</span>
+            <span class="meter-item"><b id="statChars">—</b> 字符</span>
+            <span class="meter-item"><b id="statFields">—</b> 要素完整度</span>
+            <span class="meter-note" id="statNote"></span>
+          </div>
+          <div class="prompt-body" id="promptBody"></div>
+        </div>
+
+        <div class="tab-pane" data-pane="diff">
+          <div class="diff-toolbar">
+            <label>对比 <select id="diffFrom"></select></label>
+            <svg class="diff-arrow"><use href="#i-arrow"/></svg>
+            <label><select id="diffTo"></select></label>
+            <span class="diff-legend"><i class="lg-del"></i>删除 / 改写 <i class="lg-ins"></i>新增 / 补充</span>
+          </div>
+          <div class="diff-stats" id="diffStats"></div>
+          <div class="diff-panes">
+            <div class="diff-pane">
+              <div class="diff-pane-head"><span id="diffLeftTitle">原文</span><small id="diffLeftStat"></small></div>
+              <pre class="diff-pre" id="diffLeft"></pre>
+            </div>
+            <div class="diff-pane">
+              <div class="diff-pane-head"><span id="diffRightTitle">优化版</span><small id="diffRightStat"></small></div>
+              <pre class="diff-pre" id="diffRight"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane" data-pane="changes">
+          <div class="changes-grid">
+            <div class="change-col">
+              <h3><span class="dot dot-rose"></span>删除与改写</h3>
+              <ul id="changesRemoved" class="change-list"></ul>
+            </div>
+            <div class="change-col">
+              <h3><span class="dot dot-teal"></span>新增与补充</h3>
+              <ul id="changesAdded" class="change-list"></ul>
+            </div>
+          </div>
+          <div class="redundancy">
+            <h3>原文清理</h3>
+            <div id="redundancyList" class="redundancy-list"></div>
+          </div>
+        </div>
+
+        <div class="result-foot">
+          <div class="foot-hint"><svg><use href="#i-info"/></svg><span>继续优化会把当前版本作为新输入，重新解析并保留版本记录。</span></div>
+          <div class="foot-actions">
+            <button class="btn btn-ghost" id="btnCopyBottom" type="button"><svg><use href="#i-copy"/></svg><span>复制</span></button>
+            <button class="btn btn-secondary" id="btnContinue" type="button"><svg><use href="#i-refresh"/></svg><span>基于此版继续优化</span></button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="empty-state" id="emptyState">
+      <div class="empty-grid">
+        <article><span class="step-no">01</span><h3>粘贴原始需求</h3><p>一句话、一段语音转写、零散要点都行。工坊先做去噪：问候、口头禅、重复句会被清理。</p></article>
+        <article><span class="step-no">02</span><h3>确认五要素</h3><p>目标、范围、受众、约束与输出格式逐项展示；明确的标「明确」，推断的标「推断」，缺失的标「未提供」。</p></article>
+        <article><span class="step-no">03</span><h3>对照、迭代、导出</h3><p>逐词查看改动，在优化版上继续优化形成 V2/V3，最后导出 Markdown、JSON 或直接打印。</p></article>
+      </div>
+      <div class="empty-note"><svg><use href="#i-spark"/></svg><span>所有解析与生成都在浏览器内完成，刷新后历史仍保留在本机。</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>提示词工坊 <b id="appVersion">v1.2.1</b></span>
+    <span class="footer-dot">·</span>
+    <span id="runtimeBadge">本地版</span>
+    <span class="footer-dot">·</span>
+    <span>本地优先 · 无需联网</span>
+    <span class="footer-dot">·</span>
+    <span>用 <kbd>Ctrl</kbd> + <kbd>Enter</kbd> 快速生成</span>
+    <span class="footer-dot">·</span>
+    <button class="footer-link" id="btnAbout" type="button">关于与隐私</button>
+  </footer>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+<aside class="drawer" id="historyDrawer" aria-label="历史记录" aria-hidden="true">
+  <div class="drawer-head">
+    <div><h2>历史记录</h2><p>只保存在这台设备的浏览器里，最多 20 条。</p></div>
+    <button class="icon-btn" id="btnCloseHistory" type="button" aria-label="关闭历史记录"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="historyList"></div>
+  <div class="drawer-foot">
+    <button class="btn btn-quiet btn-sm" id="btnClearHistory" type="button"><svg><use href="#i-trash"/></svg><span>清空历史</span></button>
+  </div>
+</aside>
+
+<div class="modal-backdrop" id="examplesModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="examplesTitle">
+    <div class="modal-head"><div><h2 id="examplesTitle">挑一个起点</h2><p>示例只用于填充输入框，不会自动提交。</p></div><button class="icon-btn" data-close="examplesModal" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+    <div class="example-grid" id="exampleGrid"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="analysisModal" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="analysisTitle">
+    <div class="modal-head"><div><h2 id="analysisTitle">校正结构化解析</h2><p>改完保存后，会基于当前解析生成一个新版本，原版本保留。</p></div><button class="icon-btn" data-close="analysisModal" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+    <form id="analysisForm" class="modal-body analysis-form">
+      <div class="form-grid">
+        <label class="field span-2"><span>核心目标</span><textarea id="editGoal" rows="2"></textarea></label>
+        <label class="field"><span>任务范围 · 主题</span><input id="editScope" type="text" /></label>
+        <label class="field"><span>任务范围 · 包含</span><input id="editIncludes" type="text" placeholder="用顿号或逗号分隔" /></label>
+        <label class="field"><span>任务范围 · 不包含</span><input id="editExcludes" type="text" placeholder="用顿号或逗号分隔" /></label>
+        <label class="field"><span>目标受众</span><input id="editAudience" type="text" /></label>
+        <label class="field span-2"><span>约束条件</span><textarea id="editConstraints" rows="4" placeholder="每行一条；前缀「偏好：」表示软约束"></textarea></label>
+        <label class="field"><span>输出形式</span><input id="editForm" type="text" /></label>
+        <label class="field"><span>输出结构</span><input id="editStructure" type="text" /></label>
+        <label class="field"><span>输出长度</span><input id="editLength" type="text" /></label>
+        <label class="field"><span>角色设定</span><input id="editRole" type="text" /></label>
+        <label class="field"><span>语气</span><span class="select-wrap"><select id="editTone"><option value="keep">保持原语气</option><option value="neutral">中性</option><option value="formal">正式</option><option value="casual">口语化</option></select><svg><use href="#i-chevron"/></svg></span></label>
+      </div>
+    </form>
+    <div class="modal-foot">
+      <span class="modal-hint">解析是启发式的，你的判断优先。</span>
+      <div><button class="btn btn-ghost" data-close="analysisModal" type="button">取消</button><button class="btn btn-primary" id="btnSaveAnalysis" type="button"><svg><use href="#i-check"/></svg><span>保存并生成新版本</span></button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="aboutModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-head"><div><h2 id="aboutTitle">关于与隐私</h2><p>版本、运行环境与本地数据说明。</p></div><button class="icon-btn" data-close="aboutModal" type="button" aria-label="关闭"><svg><use href="#i-x"/></svg></button></div>
+    <div class="modal-body about-body">
+      <div class="about-hero">
+        <span class="about-mark"><svg><use href="#i-spark"/></svg></span>
+        <div><strong>提示词工坊</strong><span>Prompt Atelier</span></div>
+        <b class="about-version" id="aboutVersion">v1.2.1</b>
+      </div>
+      <p class="about-lead">把口语化需求拆成目标、范围、受众、约束与输出格式，再生成结构清晰、可直接执行的提示词。解析与生成全部在本机完成。</p>
+      <dl class="about-facts">
+        <div><dt>版本</dt><dd id="aboutVersionLine">1.2.1</dd></div>
+        <div><dt>运行环境</dt><dd id="aboutRuntime">Web 版</dd></div>
+        <div><dt>数据</dt><dd>不上传、无账号、无广告</dd></div>
+        <div><dt>许可</dt><dd>MIT · Electron / Chromium</dd></div>
+      </dl>
+      <div class="privacy-box" id="privacyBox">
+        <h3>隐私与数据</h3>
+        <ul>
+          <li>原始提示词、优化结果、版本与历史只保存在本机浏览器存储中，不会发送到任何服务器。</li>
+          <li>桌面版只在 <code>%APPDATA%\PromptAtelier</code> 写入窗口位置、运行日志与本地存储；日志不包含提示词正文。</li>
+          <li>应用不申请摄像头、麦克风、定位、通讯录等权限；仅在导出时调用系统文件保存对话框，仅在复制时写入剪贴板。</li>
+          <li>卸载时默认保留本地历史，便于重装恢复；可在应用内清空历史，或手动删除上述目录。</li>
+        </ul>
+      </div>
+      <p class="about-note">详细说明见随应用发布的《隐私政策》。应用不接入统计分析、广告或第三方账号 SDK。</p>
+    </div>
+    <div class="modal-foot">
+      <span class="modal-hint">诊断信息不包含提示词正文。</span>
+      <div>
+        <button class="btn btn-ghost btn-sm" id="btnOpenLogs" type="button" hidden><svg><use href="#i-file"/></svg><span>打开日志目录</span></button>
+        <button class="btn btn-ghost btn-sm" id="btnCopyDiagnostics" type="button"><svg><use href="#i-copy"/></svg><span>复制诊断信息</span></button>
+        <button class="btn btn-primary" data-close="aboutModal" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-host" id="toastHost" aria-live="polite" aria-atomic="false"></div>
+<div class="print-area" id="printArea" aria-hidden="true"></div>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
+/* ===== FILE: assets/engine.js ===== */
+/*!
+ * Prompt Atelier — 提示词工坊
+ * Dependency-free engine: structured prompt analysis, optimization and token diff.
+ * Works both in the browser (window.PromptEngine) and Node (module.exports).
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.PromptEngine = factory();
+}(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  var VERSION = '1.2.1';
+
+  /* ------------------------------------------------------------------ *
+   * Small utilities
+   * ------------------------------------------------------------------ */
+
+  function clamp(n, lo, hi) { return Math.max(lo, Math.min(hi, n)); }
+  function uniq(arr) { var seen = Object.create(null), out = []; for (var i = 0; i < arr.length; i++) { var k = arr[i]; if (k && !seen[k]) { seen[k] = 1; out.push(k); } } return out; }
+  function normKey(s) { return String(s || '').toLowerCase().replace(/[\s，,。．.!！?？；;：:、（）()【】\[\]"'“”‘’]/g, ''); }
+  function trimText(s) { return String(s == null ? '' : s).replace(/\r\n?/g, '\n').replace(/[ \t]+$/gm, '').replace(/^\s+|\s+$/g, ''); }
+  function charLen(s) { return Array.from(String(s || '')).length; }
+  function escapeRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function detectLanguage(text) {
+    var s = String(text || '');
+    var cjk = (s.match(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length;
+    var latin = (s.match(/[A-Za-z]/g) || []).length;
+    if (!cjk && !latin) return 'zh';
+    if (!latin) return 'zh';
+    if (!cjk) return 'en';
+    return cjk >= latin * 0.35 ? 'zh' : 'en';
+  }
+
+  var ZH_STOP = toSet('的 了 和 与 及 或 在 是 为 把 被 让 给 对 从 到 上 下 中 里 一个 一份 一篇 一段 我们 你们 他们 我 你 他 她 它 这 那 这个 那个 什么 怎么 如何 帮我 请 需要 可以 能够 要 会 就 都 也 还 很 更 最 并 而 但 如果 因为 所以 然后 以及 等 等等 一下 一些 进行 通过 关于 针对 目前 现在 主要 尽量 最好 希望 可能 大概 比较 非常 特别 内容 部分 相关 方面');
+  var EN_STOP = toSet('the a an and or of to for in on with at by from as is are be been being it this that these those we you they i our your their please write generate create make give me do not no yes will would can could should may might must about into over under than then there here what how why when who whom which while also just really very more most some any all each other such own same so too only');
+  function toSet(str) { var o = Object.create(null); str.split(/\s+/).forEach(function (w) { if (w) o[w] = 1; }); return o; }
+
+  var PUNCT_ONLY = /^[\s，,。．.!！?？；;：:、（）()【】\[\]"'“”‘’—–\-…·~～]+$/;
+
+  /* ------------------------------------------------------------------ *
+   * Language resources
+   * ------------------------------------------------------------------ */
+
+  var LABELS = {
+    zh: {
+      role: '角色', objective: '任务目标', context: '背景与范围', audience: '目标受众',
+      constraints: '约束条件', output: '输出格式', quality: '质量要求',
+      material: '原始材料',
+      steps: '执行步骤', selfcheck: '自检清单', examples: '参考示例',      roleLine: '你是一位{role}。',
+      scopeTopic: '主题', scopeCovers: '覆盖', scopeExcludes: '不包含', scopeBackground: '背景', scopeScene: '使用场景',
+      outputForm: '形式', outputStructure: '结构', outputLength: '长度',
+      noConstraint: '无额外限制，按最佳实践执行。',
+      placeholderGoal: '[待补充：用「动词 + 对象」写出要完成的核心任务]',
+      placeholderScope: '[待补充：明确任务的主题、覆盖范围与不包含的内容]',
+      placeholderAudience: '[待补充：说明这份内容写给谁看，例如「25-35 岁的职场新人」]',
+      placeholderConstraint: '[待补充：列出必须满足或需要避免的要求]',
+      placeholderInputs: '[待补充：可引用的数据、案例或资料]',
+      placeholderExample: '[待补充：粘贴 1 条符合要求的参考样例；如不需要可删除本节]',
+      toneLead: {
+        formal: '请严格遵循以下要求，确保输出可直接使用。',
+        neutral: '请按以下要求完成。',
+        casual: '按下面的要求来就行，别跑偏。'
+      },
+      qualityLines: [
+        '忠于「任务目标」，不扩写未要求的内容',
+        '保持{tone}，不擅自拔高或降格',
+        '不编造事实、数据或引用；不确定处标注 [待确认]',
+        '使用与原始需求相同的语言，术语前后一致',
+        '直接给出结果，不重复题目或解释规则'
+      ],
+      qualityCheck: '输出前逐条核对上述约束与输出格式。',
+      goalFallback: '按原始需求完成可交付的结果',
+      audienceFallback: '原始需求的目标读者',
+      instruction: '严格遵循上面的目标、范围、约束与输出格式；信息不足时先标注 [待确认]，不要自行假设。',
+      instructionNoPlaceholder: '严格遵循上面的目标、范围、约束与输出格式；信息不足时按已有信息完成，不要编造，也不要使用占位符。',
+      stepLines: [
+        '先用一句话确认任务目标与目标受众，避免跑题。',
+        '按「输出格式」组织内容，先给结论，再给支撑细节。',
+        '对照「约束条件」和「质量要求」逐条自检，再输出最终结果。'
+      ],
+      checks: [
+        '核心目标是否被完整覆盖',
+        '是否满足全部硬性约束（长度 / 格式 / 禁用项）',
+        '受众与语气是否匹配',
+        '是否存在编造信息或未标注的假设'
+      ],
+      langName: '中文', toneName: { formal: '正式、严谨的语气', neutral: '与原始需求一致的语气', casual: '口语化、轻松的语气' }
+    },
+    en: {
+      role: 'Role', objective: 'Objective', context: 'Context & Scope', audience: 'Audience',
+      constraints: 'Constraints', output: 'Output Format', quality: 'Quality Bar',
+      material: 'Source material',
+      steps: 'Execution Steps', selfcheck: 'Self-check', examples: 'Examples',
+      roleLine: 'You are a {role}.',
+      scopeTopic: 'Topic', scopeCovers: 'Covers', scopeExcludes: 'Excludes', scopeBackground: 'Background', scopeScene: 'Use case',
+      outputForm: 'Format', outputStructure: 'Structure', outputLength: 'Length',
+      noConstraint: 'No extra constraints — apply best practices.',
+      placeholderGoal: '[TBD: state the core task as verb + object]',
+      placeholderScope: '[TBD: define the topic, what is covered, and what is out of scope]',
+      placeholderAudience: '[TBD: describe who this is for, e.g. "busy founders"]',
+      placeholderConstraint: '[TBD: list must-haves and things to avoid]',
+      placeholderInputs: '[TBD: data, examples, or source material that can be cited]',
+      placeholderExample: '[TBD: paste one reference example, or delete this section]',
+      toneLead: {
+        formal: 'Please follow the requirements below precisely so the output can be used as-is.',
+        neutral: 'Please follow the requirements below.',
+        casual: 'Just follow the notes below and keep it on track.'
+      },
+      qualityLines: [
+        'Stay faithful to the objective; do not add unrequested scope',
+        'Keep {tone}; do not upgrade or downgrade the register',
+        'Do not fabricate facts, data, or citations; mark unknowns as [TBD]',
+        'Write in the same language as the original request and keep terminology consistent',
+        'Return the deliverable directly; do not restate the brief'
+      ],
+      qualityCheck: 'Before answering, check every constraint and the output format above.',
+      goalFallback: 'complete the deliverable requested by the user',
+      audienceFallback: 'the intended reader of the original request',
+      instruction: 'Follow the objective, scope, constraints, and output format above. If information is missing, mark it [TBD] instead of inventing it.',
+      instructionNoPlaceholder: 'Follow the objective, scope, constraints, and output format above. When information is missing, use what is available; do not invent facts or use placeholders.',
+      stepLines: [
+        'Restate the objective and audience in one sentence to stay on track.',
+        'Organize the answer in the required output format: conclusion first, then supporting detail.',
+        'Check each constraint and quality requirement before returning the final answer.'
+      ],
+      checks: [
+        'The core objective is fully covered',
+        'All hard constraints are met (length / format / exclusions)',
+        'Audience and tone match',
+        'No fabricated facts or unlabeled assumptions'
+      ],
+      langName: 'English', toneName: { formal: 'a formal, precise tone', neutral: 'the same tone as the original request', casual: 'a casual, conversational tone' }
+    }
+  };
+
+  var ACTION_VERB = /(撰写|编写|写出|写|生成|创作|设计|制定|总结|概括|提炼|分析|解释|翻译|改写|润色|优化|校对|审查|评估|列出|整理|提取|转换|规划|构建|实现|开发|制作|提供|给出|输出|回答|解决|帮助|推荐|比较|对比|调研|研究|计算|推导|证明|检查|修复|复盘|排期|拆解|找出|定位|诊断|选择|选型|选(?:一个|型|择)?|做(?:一份|个|一场|一次)?|策划|write|generate|create|design|summari[sz]e|analy[sz]e|explain|translate|rewrite|edit|review|evaluate|list|organize|extract|convert|plan|build|implement|develop|draft|produce|provide|answer|solve|recommend|compare|research|calculate|fix|check|audit)/i;
+
+  var LEAD_IN = /^(?:\s*(?:请|请你|请帮我|帮我|帮忙|麻烦你|麻烦|劳驾|我想请你|我想让你|我想|我需要你|我需要|需要你|能不能|能否|可以帮我|可以|可否|求你了?|给我|替我|请你帮我|请帮忙|please|can you|could you|would you|i need you to|i need|i want you to|i want|help me)\s*)+/i;
+
+  var CONSTRAINT_HINT = /(必须|务必|一定要|需要|要求|不能|不得|不要|禁止|避免|限制|不超过|不少于|至少|最多|以内|以下|以上|左右|字数|篇幅|语气|风格|格式|包括|包含|突出|强调|保持|确保|只|仅|重点|侧重|关注|简洁|简短|精炼|详细|friendly|professional|concise|no hype|no fluff|must|should|need to|don't|do not|avoid|at most|at least|no more than|under \d|words|format|tone|style|include|focus|keep it)/i;
+
+  var VAGUE_WORD = /(尽量|适当|一些|若干|等等|之类的|差不多|随便|合适|良好|较好|maybe|some|several|etc\.?|appropriate|reasonable|as needed)/gi;
+
+  var FILLER = /(那个|就是说|怎么说呢|然后呢|其实吧|基本上|呃+|嗯+|emmm+|sort of|kind of|you know)/gi;
+
+  var TONE_FORMAL = /(您|敬请|烦请|务必|兹|贵司|正式|严谨|专业|书面|商务|公函|学术|客观|克制|please kindly|dear|sincerely|formal|professional)/gi;
+  var TONE_CASUAL = /(哈+|啦|呗|嘛|咱|哥们|姐妹|大佬|轻松|口语|活泼|俏皮|接地气|随便|hi\b|hey\b|gonna|wanna|folks|casual|friendly|conversational)/gi;
+
+  var AUDIENCE_HEAD = '(?:(?:[0-9]{1,2}\\s*[-~至到]\\s*[0-9]{1,2}\\s*岁)\\s*的?\\s*)?';
+  var AUDIENCE_MOD = '(?:(?:年轻|中年|老年|新手|资深|初级|高级|专业|非技术|技术|企业|个人|B端|C端|海外|国内|一线|下沉|小众|大众|忙碌|busy|young|senior|junior|professional|non-technical|technical|enterprise|individual|global|local)\\s*的?\\s*)*';
+  var AUDIENCE_NOUN = '(?:上班族|职场人|打工人|程序员|开发者|工程师|设计师|产品经理|运营|市场人员|营销人员|销售人员|管理者|高管|创始人|创业者|投资人|客户|消费者|用户|读者|粉丝|学生|大学生|研究生|家长|儿童|青少年|老年人|宝妈|求职者|面试官|同事|团队成员|领导|老板|员工|学员|考生|医生|教师|老师|律师|博主|创作者|founders?|developers?|engineers?|designers?|product managers?|executives?|students?|beginners?|readers?|customers?|users?|managers?|investors?|marketers?|sales teams?|creators?|parents?|kids?|teenagers?|professionals?)';
+
+  var FORMAT_RULES = [
+    { re: /\bJSON\b/i, zh: 'JSON', en: 'JSON', p: 10 },
+    { re: /\bMarkdown\b|\bmd\s*格式/i, zh: 'Markdown', en: 'Markdown', p: 9 },
+    { re: /\bCSV\b|逗号分隔/i, zh: 'CSV', en: 'CSV', p: 9 },
+    { re: /\bYAML\b/i, zh: 'YAML', en: 'YAML', p: 9 },
+    { re: /小红书|xiaohongshu|rednote/i, zh: '小红书风格', en: 'Xiaohongshu-style post', p: 8, channel: true },    { re: /公众号|微信图文|wechat article/i, zh: '公众号图文', en: 'WeChat article', p: 8, channel: true },
+    { re: /微博|weibo/i, zh: '微博文案', en: 'Weibo post', p: 8, channel: true },
+    { re: /短视频|抖音|快手|tiktok|reels?/i, zh: '短视频脚本', en: 'short-video script', p: 8, channel: true },
+    { re: /演示文稿|幻灯片|\bPPT\b|slides?|deck/i, zh: '演示文稿大纲', en: 'slide deck outline', p: 8 },
+    { re: /思维导图|mind\s*map/i, zh: '思维导图', en: 'mind map', p: 8 },
+    { re: /表格|table/i, zh: '表格', en: 'table', p: 7 },
+    { re: /邮件|email/i, zh: '邮件', en: 'email', p: 7 },
+    { re: /报告|report/i, zh: '报告', en: 'report', p: 6 },
+    { re: /清单|列表|bullets?|checklist/i, zh: '清单', en: 'checklist', p: 6 },
+    { re: /大纲|outline/i, zh: '结构化大纲', en: 'structured outline', p: 6 },
+    { re: /摘要|summary/i, zh: '摘要', en: 'summary', p: 6 },
+    { re: /方案|proposal|计划书/i, zh: '方案', en: 'proposal', p: 6 },
+    { re: /剧本|screenplay|script (?:for|of)/i, zh: '剧本', en: 'script', p: 6 },
+    { re: /代码|code snippet/i, zh: '代码', en: 'code', p: 5 },
+    { re: /文案|copywriting|\bcopy\b/i, zh: '推广文案', en: 'marketing copy', p: 5 },
+    { re: /诗|poem|poetry/i, zh: '诗', en: 'poem', p: 5 },
+    { re: /口号|标语|slogan|tagline/i, zh: '口号', en: 'tagline', p: 5 },
+    { re: /行程|itinerary/i, zh: '行程表', en: 'itinerary', p: 6 }
+  ];
+
+  /* ------------------------------------------------------------------ *
+   * Cleaning / redundancy
+   * ------------------------------------------------------------------ */
+
+  function splitSentences(text) {
+    var s = String(text || ''), out = [], start = 0, m;
+    var re = /[。！？!?；;\n]+|\.(?=\s|$)/g;
+    while ((m = re.exec(s))) {
+      var end = m.index + m[0].length;
+      var chunk = s.slice(start, end).trim();
+      if (chunk) out.push({ text: chunk, start: start, end: end });
+      start = end;
+    }
+    var tail = s.slice(start).trim();
+    if (tail) out.push({ text: tail, start: start, end: s.length });
+    return out;
+  }
+
+  function splitClauses(text) {
+    var s = String(text || '')
+      .replace(/\r/g, ' ')
+      .replace(/(?:并且|而且|同时|另外|以及|还有|但是|不过|而是|然后)/g, '，');
+    return s.split(/[，,、；;。！？!?\n]+|\.(?=\s|$)/)
+      .map(function (x) { return x.replace(/^(?:[-*•·–—]\s+|\d{1,2}[.)、]\s*)/, '').trim(); })
+      .filter(function (x) { return x && !PUNCT_ONLY.test(x); });
+  }
+
+  function cleanText(raw) {
+    var original = String(raw == null ? '' : raw).replace(/\u200b/g, '');
+    var text = original.replace(/\r\n?/g, '\n');
+    var items = [];
+
+    var before = text;
+    text = text.replace(/([，,。．.!！?？；;、])\1+/g, '$1');
+    if (text !== before) items.push({ type: 'punct', text: '重复标点', count: countMatches(before, /([，,。．.!！?？；;、])\1+/g) });
+
+    var greet = text.match(/^(?:你好|您好|hi|hello|hey|哈喽|在吗)[\s，,。．.!！~～]*/i);
+    if (greet) { items.push({ type: 'filler', text: greet[0].trim(), count: 1 }); text = text.slice(greet[0].length); }
+
+    var thanks = text.match(/[\s，,。．.!！]*(?:谢谢|感谢|拜托了?|thanks|thank you)[\s。．.!！]*$/i);
+    if (thanks) { items.push({ type: 'filler', text: thanks[0].trim() || '谢谢', count: 1 }); text = text.slice(0, text.length - thanks[0].length); }
+
+    var fillers = [];
+    text = text.replace(FILLER, function (m) { fillers.push(m); return ''; });
+    if (fillers.length) items.push({ type: 'filler', text: uniq(fillers).join('、'), count: fillers.length });
+
+    text = text.replace(/[ \t]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
+    // Drop exact duplicate lines.
+    var lines = text.split('\n');
+    var seenLines = Object.create(null), kept = [];
+    lines.forEach(function (line) {
+      var k = normKey(line);
+      if (k.length > 8 && seenLines[k]) {
+        items.push({ type: 'duplicate', text: line.trim().slice(0, 80), count: 1 });
+      } else {
+        if (k.length > 8) seenLines[k] = 1;
+        kept.push(line);
+      }
+    });
+    text = kept.join('\n');
+
+    // Drop duplicate sentences inside a line.
+    var seenSent = Object.create(null);
+    text = text.split('\n').map(function (line) {
+      var parts = line.split(/(?<=[。！？!?；;])/);
+      if (parts.length < 2) return line;
+      var out = [];
+      parts.forEach(function (p) {
+        var k = normKey(p);
+        if (k.length > 10 && seenSent[k]) items.push({ type: 'duplicate', text: p.trim().slice(0, 80), count: 1 });
+        else { if (k.length > 10) seenSent[k] = 1; out.push(p); }
+      });
+      return out.join('');
+    }).join('\n');
+
+    text = text.replace(/\n{3,}/g, '\n\n').trim();
+
+    return {
+      text: text,
+      items: items,
+      removedChars: Math.max(0, charLen(original) - charLen(text)),
+      rawChars: charLen(original)
+    };
+  }
+
+  function countMatches(s, re) {
+    var m = String(s).match(re);
+    return m ? m.length : 0;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Field extraction
+   * ------------------------------------------------------------------ */
+
+  function stripLead(s) {
+    var prev, out = String(s || '').trim();
+    for (var i = 0; i < 4; i++) {
+      prev = out;
+      out = out.replace(LEAD_IN, '').trim();
+      if (out === prev) break;
+    }
+    return out.replace(/[，,]\s*(?:好吗|可以吗|行吗|谢谢|拜托了?|thanks)[。.!！?？]*$/i, '').trim();
+  }
+
+  function isActionClause(text) {
+    return ACTION_VERB.test(text.slice(0, 60));
+  }
+
+  function extractGoal(text, language) {
+    var clauses = splitClauses(text);
+    var best = null;
+    for (var i = 0; i < clauses.length; i++) {
+      var raw = clauses[i];
+      if (raw.length < 2) continue;
+      if (/^(角色|任务目标|目标|背景|范围|受众|目标受众|约束|约束条件|输出|输出格式|质量|质量要求|步骤|自检|role|objective|context|scope|audience|constraints|output|quality|steps)\s*[:：]/i.test(raw)) continue;
+      var cleaned = stripLead(raw);
+      if (cleaned.length < 2) continue;
+      var head = cleaned.slice(0, 48);
+      var score = 0;
+      if (isActionClause(cleaned)) score += 5;
+      if (/^(请|帮我|麻烦|我想|我需要|能不能|write|please|can you|could you|i need|i want)/i.test(raw)) score += 2;
+      if (i === 0) score += 1.6;
+      if (cleaned.length >= 6 && cleaned.length <= 140) score += 1;
+      if (CONSTRAINT_HINT.test(cleaned) && !isActionClause(cleaned)) score -= 4;
+      if (cleaned.length < 4 && !isActionClause(cleaned)) score -= 2;
+      if (!best || score > best.score) best = { score: score, value: cleaned, evidence: raw.slice(0, 90), index: i };
+    }
+
+    if (!best || best.score < 3.5) {
+      return { value: null, confidence: 0, explicit: false, evidence: null, inferred: false };
+    }
+
+    // Attach a following topic clause when the verb clause is too thin, or
+    // when the topic is introduced with 关于/针对/围绕 after a comma.
+    var next = clauses[best.index + 1];
+    if (next && best.value.length < 22 && /^(关于|针对|围绕|就|对于|有关)/.test(next) && !/^(关于|针对|围绕|就|对于|有关)/.test(best.value)) {
+      best.value = best.value.replace(/[：:，,]$/, '') + '，' + next;
+    }
+    var words = charLen(best.value);
+    return {
+      value: best.value,
+      confidence: clamp(0.62 + (isActionClause(best.value) ? 0.28 : 0) + (words > 8 ? 0.06 : 0), 0, 0.98),
+      explicit: true,
+      evidence: best.evidence,
+      inferred: false
+    };
+  }
+
+  function trimTopic(s) {
+    return String(s || '')
+      .replace(/(?:的)?(?:(?:推广|营销|宣传|种草))?(?:文案|文章)$/, '')
+      .replace(/(?:的)(?:代码|脚本|清单|大纲|摘要|邮件)$/, '')
+      .replace(/[的\s]+$/, '')
+      .trim();
+  }
+
+  function extractScope(text, goal, language, audience) {
+    var value = null, explicit = false, evidence = null, includes = [], excludes = [];
+
+    var m = text.match(/(?:关于|针对|围绕|聚焦(?:于)?|主题(?:是|为|：|:)?|范围(?:是|为|：|:)?)\s*([^，,。；;！？!?\n]{2,50})/);
+    if (!m) m = text.match(/\b(?:about|regarding|concerning)\s+([^,.!?;\n]{2,60})/i);
+    if (!m) m = text.match(/\bon\s+((?:our|the|my|a|an)\s+[^,.!?;\n]{2,50})/i);
+    if (m) {
+      var cand = trimTopic(m[1].trim());
+      var audVal = audience && audience.value ? normKey(audience.value) : '';
+      if (cand.length >= 2 && (!audVal || normKey(cand).indexOf(audVal) === -1)) {
+        value = cand;
+        explicit = true;
+        evidence = m[0].slice(0, 90);
+      }
+    }
+
+    var inc = text.match(/(?:包括|包含|覆盖|涉及|涵盖)\s*([^。；;\n]{2,80})/);
+    if (inc) {
+      includes = inc[1].split(/[、，,]|以及|和(?=[^的])|与/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 1 && !PUNCT_ONLY.test(x); });
+      if (!value) { value = includes[0]; explicit = true; evidence = inc[0].slice(0, 90); }
+    }
+
+    var exc = text.match(/(?:不包含|不包括|不含|排除|除去)\s*([^。；;\n]{2,60})/);
+    if (exc) {
+      excludes = exc[1].split(/[、，,]|以及|和|与/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 1; });
+      if (!evidence) evidence = exc[0].slice(0, 90);
+    }
+
+    var focus = text.match(/(?:重点|侧重|主要)(?:看|关注|考虑|分析|讲|写|是)?\s*([^，,。；;]{2,60})/);
+    if (focus) {
+      includes = includes.concat(focus[1].split(/以及|和|与|、/).map(function (x) { return x.trim(); }).filter(function (x) { return x.length > 1; }));
+      if (!evidence) evidence = focus[0].slice(0, 90);
+    }
+
+    // Weekly/status updates often list the actual work after "这周做了…".
+    // Keep those items as scope coverage instead of dropping them with the goal clause.
+    var done = text.match(/(?:这周|本周|最近|近期|目前)(?:主要)?(?:做了|完成了|推进了|在忙|工作(?:是|包括|有))\s*([^。；;\n]{2,120})/);
+    if (done) {
+      includes = includes.concat(done[1].split(/以及|还有|、|，|,|和(?=[^的])/).map(function (x) {
+        return x.replace(/^(?:就是|主要是|以及|还有)\s*/, '').trim();
+      }).filter(function (x) { return x.length > 1 && !PUNCT_ONLY.test(x); }));
+      if (!evidence) evidence = done[0].slice(0, 90);
+    }
+
+    if (!value && goal && goal.value) {
+      var g = stripLead(goal.value)
+        .replace(ACTION_VERB, '')
+        .replace(/^(?:一个|一篇|一份|一段|一套|一条|个|篇|份|段|套|条)\s*/, '')
+        .replace(/^(?:下面|以下|上述|这个|这份|这篇|这段|该)\s*/, '')
+        .replace(/^(?:关于|针对|围绕|对于)\s*/, '')
+        .replace(/[，,。；;].*$/, '')
+        .trim();
+      g = trimTopic(g);
+      if (g.length >= 2 && g.length <= 48) {
+        value = g;
+        explicit = false;
+        evidence = goal.value.slice(0, 90);
+      }
+    }
+
+    return {
+      value: value,
+      includes: uniq(includes),
+      excludes: uniq(excludes),
+      explicit: explicit,
+      confidence: explicit ? 0.9 : (value ? 0.55 : 0),
+      evidence: evidence,
+      inferred: !!value && !explicit
+    };
+  }
+
+  function looksLikeAudience(cand) {
+    var c = String(cand || '').trim();
+    if (!c) return false;
+    if (/^(?:these|those|people who|anyone who|everyone who)\b/i.test(c)) return true;
+    if (new RegExp('(?:' + AUDIENCE_NOUN + ')\\s*$', 'i').test(c)) return true;
+    if (/[\u4e00-\u9fa5]/.test(c) && /(用户|读者|客户|团队|同事|领导|老板|员工|开发者|设计师|产品经理|运营|人群|受众|粉丝|家长|孩子|学员|考生|上班族|职场人|打工人)$/.test(c)) return true;
+    return false;
+  }
+
+  function extractAudience(text, language) {
+    var explicit = false, value = null, evidence = null;
+
+    var patterns = [
+      /(?:目标受众|目标人群|受众|读者|用户群体|人群|对象|audience|persona)\s*(?:是|为|：|:)?\s*([^，,。；;！？!?.\n]{2,30})/i,
+      /(?:发给|写给|面向|针对|供|说给|讲给|推送給|推送给)\s*([^，,。；;！？!?]{2,28}?)(?:看|听|使用|阅读|参考|，|,|。|；|;|!|！|？|\?|$)/i,
+      /(?:给)\s*([^，,。；;！？!?]{0,22}?(?:用户|读者|客户|团队|同事|领导|老板|员工|开发者|设计师|产品经理|运营|人群|受众|粉丝|家长|孩子|学员|考生|founders?|developers?|users?|readers?|customers?|managers?|teams?))\s*(?:看|听|用|阅读|参考)?/i,
+      /for\s+([^,.!?\n]{2,40}?)(?:[,.!?]|$)/i
+    ];
+
+    for (var i = 0; i < patterns.length; i++) {
+      var m = text.match(patterns[i]);
+      if (!m) continue;
+      var cand = m[1].trim().replace(/^(?:the|a|an)\s+/i, '').replace(/\s+(?:who|that)\s+.*$/i, '');
+      var ok = cand.length >= 2 && cand.length <= 40 && !/^(一个|一份|一下|一些|我们|你们|他们)/.test(cand);
+      if (!ok) continue;
+      // The English "for ..." pattern is broad: it must look like people to count as an audience.
+      if (i === patterns.length - 1 && !looksLikeAudience(cand)) continue;
+      value = cand;
+      explicit = true;
+      evidence = m[0].slice(0, 90);
+      break;
+    }
+
+    if (!value) {
+      var re = new RegExp(AUDIENCE_HEAD + AUDIENCE_MOD + AUDIENCE_NOUN, 'i');
+      var m2 = text.match(re);
+      if (m2) {
+        var tail = text.slice(m2.index + m2[0].length, m2.index + m2[0].length + 8);
+        if (!/^(?:的)?(?:登录|接口|数据|体验|需求|画像|反馈|信息|内容|名称|列表|流程|系统|端|侧)/.test(tail)) {
+          value = m2[0].trim();
+          explicit = false;
+          evidence = m2[0];
+        }
+      }
+    }
+
+    if (!value) {
+      var inferred = inferAudience(text);
+      if (inferred) { value = inferred; explicit = false; evidence = '根据任务类型推断'; }
+    }
+
+    return {
+      value: value,
+      explicit: explicit,
+      confidence: explicit ? 0.92 : (value ? 0.55 : 0),
+      evidence: evidence,
+      inferred: !!value && !explicit
+    };
+  }
+
+  function inferAudience(text) {
+    var t = String(text || '');
+    if (/周报|日报|月报|汇报|述职|工作总结/.test(t)) return '直属上级与团队成员';
+    if (/代码审查|code review|重构|技术方案|审查.{0,12}代码|代码.{0,12}审查|(?:代码|接口|编程|bug|部署|database|api)/i.test(t)) return '开发团队';
+    if (/论文|文献|学术|研究综述/.test(t)) return '同行研究者';
+    if (/课程|教学|讲义|学生|培训/.test(t)) return '学习者';
+    if (/简历|求职|面试/.test(t)) return '招聘方';
+    return null;
+  }
+
+  function classifyConstraint(text) {
+    if (/(\d+\s*(?:字|词|页|分钟|秒|条|行|字符|words?|characters?|pages?|minutes?)|不超过|不少于|至少|最多|以内|以下|以上|左右|篇幅|字数|no more than|at most|at least|under \d)/i.test(text)) return 'length';
+    if (/(格式|输出成|整理成|做成|写成|JSON|Markdown|表格|清单|PPT|邮件|CSV|format)/i.test(text)) return 'format';
+    if (/(最好|尽量|希望|建议|可以|不妨|prefer|ideally|try to)/i.test(text)) return 'prefer';
+    if (/(不要|不能|不得|禁止|避免|排除|don't|do not|avoid|no hype|no fluff)/i.test(text)) return 'avoid';
+    if (/(语气|风格|正式|口语|轻松|活泼|严谨|专业|客观|中立|幽默|简洁|详细|友好|亲切|tone|style|voice|formal|casual|concise|detailed|friendly|professional)/i.test(text)) return 'style';
+    if (/(必须|务必|一定要|需要|要求|确保|保持|突出|强调|包含|包括|只|仅|重点|侧重|关注|must|should|need to|include|focus on|keep)/i.test(text)) return 'must';
+    return 'other';
+  }
+
+  function extractConstraints(clauses, goal, language) {
+    var out = [], seen = Object.create(null);
+    var goalKey = goal && goal.value ? normKey(goal.value) : '';
+    clauses.forEach(function (clause) {
+      var t = stripLead(clause).replace(/^(?:要|需要|然后|另外|同时|并且|而且)\s*/, '').trim();
+      if (!t || t.length < 2) return;
+      if (!CONSTRAINT_HINT.test(t) && !/^\d+\s*(?:字|词|页|分钟|words?)/i.test(t)) return;
+      if (isActionClause(t) && !/^(不要|不能|不得|禁止|避免|必须|务必|至少|最多|不超过)/.test(t) && !/^\d/.test(t)) return;
+      var key = normKey(t);
+      if (!key || seen[key]) return;
+      if (goalKey && goalKey.indexOf(key) !== -1 && key.length > 4) return;
+      seen[key] = 1;
+      out.push({ text: t, kind: classifyConstraint(t), source: clause.slice(0, 90) });
+    });
+    return out;
+  }
+
+  function extractOutput(text, goal, language) {
+    var form = null, channel = null, base = null, explicit = false, evidence = null;
+    var clauses = splitClauses(text);
+    var formatClauses = clauses.filter(function (c) {
+      return /(输出|给出|返回|整理成|做成|写成|以.{0,8}格式|output|return|format|deliver)/i.test(c) && !/^(不|无)/.test(c);
+    });
+    var pool = formatClauses.length ? formatClauses.join('，') : '';
+    var fallbackPool = /(小红书|公众号|微博|抖音|短视频|json|markdown|表格|邮件|ppt|幻灯片|大纲|清单|摘要|剧本|行程|slogan|口号)/i.test(text) ? text : '';
+    var searchPool = pool || fallbackPool;
+
+    var pools = [];
+    if (searchPool) pools.push(searchPool);
+    if (fallbackPool && fallbackPool !== searchPool) pools.push(fallbackPool);
+    for (var pi = 0; pi < pools.length && !form; pi++) {
+      var activePool = pools[pi];
+      var best = null, bestChannel = null;
+      FORMAT_RULES.forEach(function (rule) {
+        var m = activePool.match(rule.re);
+        if (!m) return;
+        if (rule.channel) { if (!bestChannel || rule.p > bestChannel.p) bestChannel = rule; }
+        else if (!best || rule.p > best.p) best = rule;
+      });
+      if (bestChannel || best) {
+        channel = bestChannel ? bestChannel[language] : null;
+        base = best ? best[language] : null;
+        form = combineForm(channel, base, language);
+        if (language === 'zh' && form === '清单' && /建议|修复/.test(text)) form = '问题清单 + 修复建议';
+        if (language === 'en' && form === 'checklist' && /fix|recommend/i.test(text)) form = 'issue list + fixes';
+        explicit = true;
+        evidence = (bestChannel ? bestChannel.re : best.re).exec(activePool);
+        evidence = evidence ? evidence[0] : null;
+      }
+    }
+
+    var length = null;
+    var lm = text.match(/(\d+(?:\.\d+)?)\s*(?:[-~至到]\s*(\d+(?:\.\d+)?))?\s*(字|词|页|分钟|秒|条|行|字符|words?|characters?|pages?|minutes?)/i);
+    if (lm) {
+      var unit = lm[3].toLowerCase().replace(/s$/, '');
+      var unitZh = { '字': '字', '词': '词', '页': '页', '分钟': '分钟', '秒': '秒', '条': '条', '行': '行', '字符': '字符', 'word': '词', 'character': '字符', 'page': '页', 'minute': '分钟' }[unit] || unit;
+      var unitEn = { '字': 'characters', '词': 'words', '页': 'pages', '分钟': 'minutes', '秒': 'seconds', '条': 'items', '行': 'lines', '字符': 'characters', 'word': 'words', 'character': 'characters', 'page': 'pages', 'minute': 'minutes' }[unit] || unit;
+      if (language === 'zh') {
+        if (lm[2]) length = '约 ' + lm[1] + '–' + lm[2] + ' ' + unitZh;
+        else if (/不超过|以内|以下|最多|no more than|at most|under/i.test(text)) length = '不超过 ' + lm[1] + ' ' + unitZh;
+        else if (/至少|不少于|最少|at least/i.test(text)) length = '不少于 ' + lm[1] + ' ' + unitZh;
+        else length = '约 ' + lm[1] + ' ' + unitZh;
+      } else {
+        if (lm[2]) length = 'about ' + lm[1] + '–' + lm[2] + ' ' + unitEn;
+        else if (/不超过|以内|以下|最多|no more than|at most|under/i.test(text)) length = 'under ' + lm[1] + ' ' + unitEn;
+        else if (/至少|不少于|最少|at least/i.test(text)) length = 'at least ' + lm[1] + ' ' + unitEn;
+        else length = 'about ' + lm[1] + ' ' + unitEn;
+      }
+      explicit = true;
+    } else {
+      var lm2 = text.match(/(一句话|三句话|一段话|简短|详细|一页|半页|one sentence|three sentences|one page|brief|detailed)/i);
+      if (lm2) {
+        var map = { '一句话': '一句话（约 30 字）', '三句话': '三句话', '一段话': '一段话（约 100 字）', '简短': '简短（约 200 字）', '详细': '详细展开', '一页': '一页以内', '半页': '半页以内', 'one sentence': 'one sentence', 'three sentences': 'three sentences', 'one page': 'one page', 'brief': 'brief', 'detailed': 'detailed' };
+        length = map[lm2[0].toLowerCase()] || lm2[0];
+        explicit = true;
+      }
+    }
+
+    var structure = null;
+    if (/(分点|要点|bullet|列表|list)/i.test(text)) structure = language === 'zh' ? '分点列出，每点一句话' : 'bullet points, one sentence each';
+    else if (/(表格|table)/i.test(text)) structure = language === 'zh' ? '表格呈现，含表头' : 'table with headers';
+    else if (/(先.{0,10}后|先给.{0,10}再|结论先行|总分总|conclusion first)/i.test(text)) {
+      var sm = text.match(/(先[^，,。；;]{0,12}后[^，,。；;]{0,12}|结论先行|总分总|conclusion first)/i);
+      structure = sm ? sm[0] : null;
+    } else if (/(标题|heading|title)/i.test(text)) structure = language === 'zh' ? '含标题与分段' : 'with headings and paragraphs';
+
+    return {
+      form: form,
+      channel: channel,
+      base: base,
+      length: length,
+      structure: structure,
+      explicit: explicit,
+      suggested: !form,
+      confidence: form ? (explicit ? 0.9 : 0.6) : 0,
+      evidence: evidence
+    };
+  }
+
+  function combineForm(channel, base, language) {
+    if (channel && base) {
+      if (language === 'zh') {
+        if (channel.indexOf(base) !== -1) return channel;
+        if ((base === '推广文案' || base === '文案') && /文案$/.test(channel)) return channel;
+        if (base === '推广文案' || base === '文案') return channel + '文案';
+        return channel + base;
+      }
+      if (channel.toLowerCase().indexOf(base.toLowerCase()) !== -1) return channel;
+      return channel + ' / ' + base;
+    }
+    if (channel) return channel + (language === 'zh' && !/(文案|脚本|图文|邮件|清单|大纲|摘要|报告)$/.test(channel) ? '文案' : '');
+    if (base) return base;
+    return null;
+  }
+
+  function extractRole(text, language) {
+    var m = text.match(/(?:你是(?:一位|一个|一名)?|你作为一名|你作为一个|作为(?:一位|一个|一名)?|扮演|身份(?:是|：|:))\s*([^，,。；;\n]{2,40})/i);
+    if (m) {
+      var v = m[1].trim()
+        .replace(/^(?:一位|一个|一名|位|名)\s*/, '')
+        .replace(/[。.!！]$/, '');
+      if (v.length >= 2) return { value: v, explicit: true, evidence: m[0].slice(0, 80), inferred: false };
+    }
+    var m2 = text.match(/\b(?:you are|act as|as an?)\s+([^,.!?\n]{2,60})/i);
+    if (m2) {
+      var v2 = m2[1].trim().replace(/^(?:a|an|the)\s+/i, '');
+      return { value: v2, explicit: true, evidence: m2[0].slice(0, 80), inferred: false };
+    }
+    return { value: null, explicit: false, evidence: null, inferred: false };
+  }
+
+  function extractContext(text, language) {
+    var m = text.match(/(?:背景|目前|当前|我们现在|我们公司|项目背景|产品是|应用场景|使用场景|因为|由于)[^。；;\n]{4,90}/);
+    if (!m) return null;
+    var v = m[0].trim();
+    return v.length >= 6 ? v.slice(0, 120) : null;
+  }
+
+  function inferDomain(text, language) {
+    var t = String(text || '');
+    var domains = [
+      { re: /(周报|日报|月报|汇报|述职|工作总结|会议纪要|weekly report|status update|standup)/i, zh: '高效沟通顾问', en: 'communication consultant' },
+      { re: /(代码|编程|程序|接口|api|函数|重构|代码审查|报错|debug|code|software|deploy)/i, zh: '资深软件工程师', en: 'senior software engineer' },
+      { re: /(文案|营销|广告|品牌|推广|种草|slogan|copywriting|marketing|campaign)/i, zh: '资深品牌文案策划', en: 'senior brand copywriter' },
+      { re: /(小说|故事|剧本|角色|情节|章节|网文|fiction|novel|screenplay|story)/i, zh: '职业小说家与编剧', en: 'professional novelist and screenwriter' },
+      { re: /(论文|学术|文献|研究|摘要|期刊|paper|academic|research|thesis)/i, zh: '学术写作与研究助理', en: 'academic writing and research assistant' },
+      { re: /(数据|报表|指标|sql|分析|dashboard|data|metric|analytics)/i, zh: '数据分析师', en: 'data analyst' },
+      { re: /(产品|需求|prd|用户故事|功能设计|product|roadmap|user story)/i, zh: '资深产品经理', en: 'senior product manager' },
+      { re: /(翻译|translate|本地化|localization)/i, zh: '专业译者', en: 'professional translator' },
+      { re: /(教学|课程|讲义|学生|培训|teaching|course|lesson)/i, zh: '经验丰富的教师', en: 'experienced educator' },
+      { re: /(法律|合同|条款|合规|legal|contract|compliance)/i, zh: '法律顾问', en: 'legal counsel' },
+      { re: /(财务|预算|投资|估值|finance|budget|investment)/i, zh: '财务分析师', en: 'financial analyst' },
+      { re: /(设计|ui|ux|视觉|交互|design|figma)/i, zh: '资深设计师', en: 'senior designer' },
+      { re: /(运营|增长|社群|活动|用户运营|growth|community|operations)/i, zh: '增长运营专家', en: 'growth operations specialist' },
+      { re: /(简历|面试|求职|职业|resume|interview|career)/i, zh: '职业发展顾问', en: 'career coach' },
+      { re: /(旅行|行程|攻略|酒店|travel|itinerary|trip)/i, zh: '旅行规划师', en: 'travel planner' },
+      { re: /(健身|训练|饮食|减脂|fitness|workout|nutrition)/i, zh: '健身教练', en: 'fitness coach' },
+      { re: /(邮件|email|沟通|汇报|周报|report|meeting)/i, zh: '高效沟通顾问', en: 'communication consultant' }
+    ];
+    for (var i = 0; i < domains.length; i++) if (domains[i].re.test(t)) return domains[i][language];
+    return language === 'zh' ? '资深领域专家' : 'senior domain expert';
+  }
+
+  function taskType(goalText, keywords) {
+    var g = String(goalText || '');
+    if (/(周报|日报|月报|汇报|述职|工作总结|会议纪要|weekly|status update|standup)/i.test(g)) return 'summary';
+    if (/(代码|编程|bug|接口|重构|审查|code|review|debug|refactor)/i.test(g)) return 'code';
+    var kw = (keywords || []).join(' ');
+    var t = g + ' ' + kw;
+    // "bug" alone in the body is not enough: a weekly report that mentions a bug
+    // is still a report. Require a strong code signal outside a report/copy goal.
+    if (/(代码审查|代码|编程|接口|重构|报错|函数|debug|refactor|unit test|\bapi\b)/i.test(kw) && !/(周报|汇报|文案|推广|营销|report)/.test(g)) return 'code';
+    if (/(文案|推广|营销|种草|小红书|广告|copy|marketing|post|launch)/i.test(t)) return 'copy';
+    if (/(总结|摘要|纪要|概括|summary|summari|minutes)/i.test(t)) return 'summary';
+    if (/(分析|报告|调研|评估|analys|report|research)/i.test(t)) return 'analysis';
+    if (/(翻译|translate)/i.test(t)) return 'translation';
+    if (/(计划|方案|行程|规划|plan|proposal|itinerary)/i.test(t)) return 'plan';
+    return 'general';
+  }
+
+  function defaultFormat(a) {
+    var lang = a.language;
+    var type = taskType(a.goal.value, a.keywords);
+    var zh = {
+      code: '问题清单 + 修复建议（含代码块）',
+      copy: '标题 + 正文 + 行动号召',
+      summary: '摘要 + 关键要点 + 待办事项',
+      analysis: '结论先行 + 依据 + 建议',
+      translation: '译文（保留原文段落结构）',
+      plan: '分阶段计划表（目标 / 动作 / 时间 / 负责人）',
+      general: '结构化 Markdown（标题 + 分点）'
+    };
+    var en = {
+      code: 'issue list + fixes with code blocks',
+      copy: 'headline + body + call to action',
+      summary: 'summary + key points + action items',
+      analysis: 'conclusion first + evidence + recommendations',
+      translation: 'translation preserving paragraph structure',
+      plan: 'phased plan table (goal / action / timing / owner)',
+      general: 'structured Markdown (headings + bullets)'
+    };
+    return (lang === 'zh' ? zh : en)[type] || (lang === 'zh' ? zh.general : en.general);
+  }
+
+  function defaultStructure(a) {
+    var lang = a.language;
+    var type = taskType(a.goal.value, a.keywords);
+    if (lang === 'zh') {
+      if (type === 'code') return '按严重程度排序：文件/位置 → 问题 → 影响 → 修复建议';
+      if (type === 'copy') return '钩子开头 → 2–3 个卖点场景 → 结尾互动引导';
+      if (type === 'summary') return '一句话结论 → 3–5 条要点 → 待办与负责人';
+      if (type === 'analysis') return '结论 → 数据/依据 → 风险 → 建议';
+      if (type === 'plan') return '目标 → 阶段拆分 → 时间表 → 风险预案';
+      return '开头一句话结论 → 分点展开 → 结尾行动建议';
+    }
+    if (type === 'code') return 'ordered by severity: file/location → issue → impact → fix';
+    if (type === 'copy') return 'hook → 2–3 benefit scenes → closing call to action';
+    if (type === 'summary') return 'one-line takeaway → 3–5 key points → owners and next steps';
+    if (type === 'analysis') return 'conclusion → evidence → risks → recommendations';
+    if (type === 'plan') return 'goal → phases → timeline → risk plan';
+    return 'one-line conclusion → supporting bullets → next action';
+  }
+
+  function defaultLength(a) {
+    var lang = a.language;
+    var type = taskType(a.goal.value, a.keywords);
+    if (lang === 'zh') {
+      if (type === 'summary') return '约 300–500 字';
+      if (type === 'copy') return '约 300 字，标题不超过 20 字';
+      if (type === 'code') return '按问题数量而定，不省略关键代码';
+      return '约 500–800 字，按需增减';
+    }
+    if (type === 'summary') return 'about 200–300 words';
+    if (type === 'copy') return 'about 150–200 words, headline under 12 words';
+    if (type === 'code') return 'as long as needed; do not omit critical code';
+    return 'about 400–600 words, adjust as needed';
+  }
+
+  function detectTone(text) {
+    var formal = (String(text).match(TONE_FORMAL) || []).length;
+    var casual = (String(text).match(TONE_CASUAL) || []).length;
+    if (/语气\s*(?:要|偏|更)?\s*(?:轻松|口语|活泼|随性)|tone[^.]{0,20}(?:casual|friendly|conversational)/i.test(text)) casual += 2;
+    if (/语气\s*(?:要|偏|更)?\s*(?:正式|严谨|专业|书面)|tone[^.]{0,20}(?:formal|professional)/i.test(text)) formal += 2;
+    if (formal > casual + 1) return 'formal';
+    if (casual > formal) return 'casual';
+    return 'neutral';
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Structured prompt parsing (for re-optimization)
+   * ------------------------------------------------------------------ */
+
+  function parseSections(text) {
+    var lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+    var list = [], current = null;
+    lines.forEach(function (line) {
+      var m = line.match(/^\s{0,3}#{1,6}\s*(.+?)\s*$/);
+      if (!m) m = line.match(/^\s{0,3}\*\*(.+?)\*\*\s*$/);
+      if (m) {
+        current = { title: m[1].trim(), lines: [] };
+        list.push(current);
+      } else if (current) {
+        current.lines.push(line);
+      }
+    });
+    return list;
+  }
+
+  function classifyHeading(title) {
+    var t = String(title).toLowerCase().trim();
+    if (/(受众|读者|目标用户|用户群体|audience|target audience)/.test(t)) return 'audience';
+    if (/(范围|scope)/.test(t)) return 'scope';
+    if (/(背景|上下文|context|background)/.test(t)) return 'context';
+    if (/(任务目标|目标|任务|objective|task|goal)/.test(t) && !/(范围|scope|受众|读者|audience)/.test(t)) return 'goal';
+    if (/(约束|要求|constraint|requirement)/.test(t)) return 'constraints';
+    if (/(输出格式|输出要求|输出|格式|output|format|deliverable)/.test(t)) return 'output';
+    if (/(质量|标准|自检|验收|quality|acceptance)/.test(t)) return 'quality';
+    if (/(角色|身份|role|persona)/.test(t)) return 'role';
+    if (/(步骤|流程|steps?|process)/.test(t)) return 'steps';
+    if (/(示例|样例|example)/.test(t)) return 'examples';
+    return null;
+  }
+
+  function sectionText(sec) {
+    return sec.lines.join('\n').trim();
+  }
+
+  function bulletsOf(text) {
+    return String(text || '').split('\n').map(function (l) {
+      return l.replace(/^\s*(?:[-*•·]|\d+[.)、])\s*/, '').trim();
+    }).filter(function (l) { return l && !PUNCT_ONLY.test(l); });
+  }
+
+  function parseStructured(text) {
+    var secs = parseSections(text);
+    var map = Object.create(null);
+    secs.forEach(function (sec) {
+      var key = classifyHeading(sec.title);
+      if (key && !map[key]) map[key] = sec;
+    });
+    var core = ['goal', 'scope', 'audience', 'constraints', 'output', 'role'].filter(function (k) { return map[k]; });
+    if (core.length < 2) return null;
+    return map;
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Analysis
+   * ------------------------------------------------------------------ */
+
+  function extractKeywords(text, language) {
+    var tokens = segmentWords(text, language);
+    var counts = Object.create(null), order = Object.create(null), idx = 0;
+    tokens.forEach(function (tok) {
+      var t = String(tok).trim();
+      if (!t) return;
+      if (PUNCT_ONLY.test(t)) return;
+      var key = t.toLowerCase();
+      var min = language === 'zh' ? 2 : 3;
+      if (charLen(t) < min) return;
+      if ((language === 'zh' ? ZH_STOP : EN_STOP)[key]) return;
+      if (/^\d+$/.test(t)) return;
+      if (!counts[key]) { counts[key] = 0; order[key] = idx++; }
+      counts[key] += 1;
+    });
+    return Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || order[a] - order[b];
+    }).slice(0, 10);
+  }
+
+  function analyzePlain(source, language) {
+    var sentences = splitSentences(source);
+    var clauses = splitClauses(source);
+    var goal = extractGoal(source, language);
+    var role = extractRole(source, language);
+    var audienceSource = role.evidence ? source.replace(role.evidence, ' ') : source;
+    var audience = extractAudience(audienceSource, language);
+    var scope = extractScope(source, goal, language, audience);
+    var constraints = extractConstraints(clauses, goal, language);
+    var output = extractOutput(source, goal, language);
+    var context = extractContext(source, language);
+    return {
+      goal: goal,
+      scope: scope,
+      audience: audience,
+      constraints: constraints,
+      output: output,
+      role: role,
+      context: context
+    };
+  }
+
+  function mergeStructured(text, language, map) {
+    var goalText = map.goal ? sectionText(map.goal) : '';
+    var base = analyzePlain(goalText || stripSections(text), language);
+
+    var roleText = map.role ? sectionText(map.role) : '';
+    if (roleText) {
+      var roleVal = roleText.split('\n')[0]
+        .replace(/^你\s*(?:是一位|是一个|是一名|是)\s*/, '')
+        .replace(/^(?:一位|一个|一名)\s*/, '')
+        .replace(/^you are (?:a|an|the)?\s*/i, '')
+        .replace(/[。.!！]$/, '').trim();
+      if (roleVal) base.role = { value: roleVal, explicit: true, evidence: roleText.slice(0, 80), inferred: false };
+    }
+
+    if (goalText) {
+      base.goal = { value: goalText.replace(/\n+/g, ' ').trim(), confidence: 0.97, explicit: true, evidence: goalText.slice(0, 90), inferred: false };
+    }
+
+    if (map.audience) {
+      var aud = sectionText(map.audience).replace(/\n+/g, ' ').trim();
+      if (aud) base.audience = { value: aud, explicit: true, confidence: 0.95, evidence: aud.slice(0, 80), inferred: false };
+    }
+
+    if (map.scope) {
+      var scopeLines = map.scope.lines.map(function (l) { return l.trim(); }).filter(Boolean);
+      var value = null, includes = [], excludes = [], context = null;
+      scopeLines.forEach(function (line) {
+        var t = line.replace(/^\s*(?:[-*•·]|\d+[.)、])\s*/, '');
+        var m = t.match(/^(主题|范围|topic|scope)\s*[:：]\s*(.+)$/i);
+        if (m) { value = m[2].trim(); return; }
+        m = t.match(/^(覆盖|包括|covers?|includes?)\s*[:：]\s*(.+)$/i);
+        if (m) { includes = m[2].split(/[、，,]|以及|和|与/).map(function (x) { return x.trim(); }).filter(Boolean); return; }
+        m = t.match(/^(不包含|不包括|排除|excludes?|out of scope)\s*[:：]\s*(.+)$/i);
+        if (m) { excludes = m[2].split(/[、，,]|以及|和|与/).map(function (x) { return x.trim(); }).filter(Boolean); return; }
+        m = t.match(/^(背景|background)\s*[:：]\s*(.+)$/i);
+        if (m) { context = m[2].trim(); return; }
+        if (!value) value = t;
+      });
+      if (value || includes.length) {
+        base.scope = { value: value, includes: includes, excludes: excludes, explicit: true, confidence: 0.95, evidence: sectionText(map.scope).slice(0, 90), inferred: false };
+      }
+      if (context) base.context = context;
+    }
+
+    if (map.constraints) {
+      var cs = bulletsOf(sectionText(map.constraints)).map(function (t) {
+        return { text: t.replace(/^(?:偏好|Preference)\s*[:：]\s*/i, ''), kind: classifyConstraint(t), source: '结构化输入' };
+      });
+      if (cs.length) base.constraints = cs;
+    }
+
+    if (map.output) {
+      var outLines = bulletsOf(sectionText(map.output));
+      var form = null, length = null, structure = null;
+      outLines.forEach(function (t) {
+        var m = t.match(/^(形式|格式|form|format)\s*[:：]\s*(.+)$/i); if (m) { form = m[2].trim(); return; }
+        m = t.match(/^(结构|structure)\s*[:：]\s*(.+)$/i); if (m) { structure = m[2].trim(); return; }
+        m = t.match(/^(长度|篇幅|length)\s*[:：]\s*(.+)$/i); if (m) { length = m[2].trim(); return; }
+      });
+      if (form || length || structure) {
+        base.output = {
+          form: form, channel: null, base: null, length: length, structure: structure,
+          explicit: true, suggested: !form, confidence: form ? 0.95 : 0.7, evidence: sectionText(map.output).slice(0, 90)
+        };
+      }
+    }
+
+    return base;
+  }
+
+  function stripSections(text) {
+    var lines = String(text || '').split('\n');
+    var out = [], skip = false;
+    lines.forEach(function (line) {
+      if (/^\s{0,3}#{1,6}\s+/.test(line) || /^\s{0,3}\*\*.+\*\*\s*$/.test(line)) { skip = true; return; }
+      if (!skip && line.trim()) out.push(line);
+    });
+    return out.join('\n') || text;
+  }
+
+  function analyze(input) {
+    var text = String(input == null ? '' : input);
+    var language = detectLanguage(text);
+    var structured = parseStructured(text);
+    var base, cleaned, items = [], removedChars = 0, sourceText;
+
+    if (structured) {
+      base = mergeStructured(text, language, structured);
+      sourceText = text;
+      cleaned = { text: text, items: [], removedChars: 0, rawChars: charLen(text) };
+    } else {
+      cleaned = cleanText(text);
+      sourceText = cleaned.text;
+      base = analyzePlain(sourceText, language);
+      items = cleaned.items;
+      removedChars = cleaned.removedChars;
+    }
+
+    if (!base.goal.value) {
+      // Last resort: use the first meaningful line so the UI still has an anchor.
+      var firstLine = sourceText.split('\n').map(function (l) { return l.trim(); }).filter(Boolean)[0] || '';
+      if (firstLine.length >= 2) base.goal = { value: firstLine.slice(0, 160), confidence: 0.35, explicit: false, evidence: firstLine.slice(0, 90), inferred: true };
+    }
+
+    var stats = buildStats(sourceText, language);
+    var a = {
+      version: VERSION,
+      original: text,
+      cleaned: cleaned.text,
+      language: language,
+      fromStructure: !!structured,
+      goal: base.goal,
+      scope: base.scope,
+      audience: base.audience,
+      constraints: base.constraints,
+      output: base.output,
+      role: base.role,
+      context: base.context,
+      tone: detectTone(text),
+      keywords: extractKeywords(sourceText, language),
+      stats: stats,
+      redundancy: { items: items, removedChars: removedChars, rawChars: cleaned.rawChars || charLen(text) }
+    };
+    return refresh(a);
+  }
+
+  function refresh(a) {
+    if (!a.output.form) {
+      a.output.form = defaultFormat(a);
+      a.output.suggested = true;
+    }
+    if (!a.output.structure && a.output.explicit) a.output.structure = null;
+    a.stats = buildStats(a.original, a.language);
+    var q = computeQuality(a);
+    a.quality = q;
+    a.issues = buildIssues(a);
+    return a;
+  }
+
+  function buildStats(text, language) {
+    var sentences = splitSentences(text);
+    var lens = sentences.map(function (s) { return charLen(s.text.replace(/\s+$/, '')); });
+    var total = lens.reduce(function (x, y) { return x + y; }, 0);
+    var vague = (String(text).match(VAGUE_WORD) || []).length;
+    return {
+      chars: charLen(text),
+      sentences: sentences.length,
+      paragraphs: String(text).split(/\n\s*\n/).filter(function (x) { return x.trim(); }).length || 1,
+      words: (String(text).match(/[A-Za-z0-9_']+/g) || []).length + (language === 'zh' ? 0 : 0),
+      avgSentence: sentences.length ? Math.round(total / sentences.length) : 0,
+      longSentences: lens.filter(function (n) { return n > 70; }).length,
+      vagueWords: vague
+    };
+  }
+
+  function computeQuality(a) {
+    var g = a.goal.value ? 70 : 18;
+    if (a.goal.explicit) g += 12;
+    if (a.goal.value && charLen(a.goal.value) >= 10) g += 8;
+    if (a.goal.value && ACTION_VERB.test(a.goal.value)) g += 10;
+    g = clamp(g, 0, 100);
+
+    var s = a.scope.value ? 52 : 22;
+    if (a.scope.explicit) s += 22;
+    if (a.scope.includes.length) s += 16;
+    if (a.scope.excludes.length) s += 10;
+    s = clamp(s, 0, 100);
+
+    var au = a.audience.value ? (a.audience.explicit ? 95 : 70) : 22;
+    var c = a.constraints.length ? 44 + Math.min(34, a.constraints.length * 8) : 24;
+    if (a.constraints.some(function (x) { return x.kind === 'length'; })) c += 10;
+    if (a.constraints.some(function (x) { return x.kind === 'avoid'; })) c += 5;
+    c = clamp(c, 0, 100);
+
+    var o = 28;
+    if (a.output.form) o = a.output.explicit ? 78 : 60;
+    if (a.output.length) o += 8;
+    if (a.output.structure) o += 8;
+    if (a.output.form && a.output.length && a.output.structure) o += 6;
+    o = clamp(o, 0, 100);
+
+    var cl = 100;
+    cl -= Math.min(35, a.redundancy.items.length * 7);
+    cl -= Math.min(25, a.stats.longSentences * 8);
+    cl -= Math.min(15, a.stats.vagueWords * 4);
+    cl = clamp(cl, 0, 100);
+
+    var total = Math.round(g * 0.28 + s * 0.18 + au * 0.14 + c * 0.16 + o * 0.14 + cl * 0.10);
+    return {
+      score: total,
+      dims: [
+        { key: 'goal', label: '目标清晰', score: g },
+        { key: 'scope', label: '范围明确', score: s },
+        { key: 'audience', label: '受众具体', score: au },
+        { key: 'constraints', label: '约束可执行', score: c },
+        { key: 'output', label: '输出可控', score: o },
+        { key: 'clarity', label: '表达精炼', score: cl }
+      ]
+    };
+  }
+
+  function buildIssues(a) {
+    var out = [];
+    if (!a.goal.value) out.push({ level: 'high', title: '缺少可执行的核心任务', fix: '用「动词 + 对象」写清要完成什么，例如「写一份面向新手的 API 接入指南」。' });
+    else if (charLen(a.goal.value) < 8) out.push({ level: 'mid', title: '核心任务过短', fix: '补充交付物、用途或判断标准，避免模型自由发挥。' });
+    if (!a.scope.explicit && !a.scope.includes.length) out.push({ level: 'mid', title: '任务边界没有说清', fix: '补一句覆盖什么、不包含什么，例如「只写国内场景，不涉及海外合规」。' });
+    if (!a.audience.value) out.push({ level: 'mid', title: '目标受众缺失', fix: '说明读者是谁、他们的知识水平与关心点，模型才能选对信息密度。' });
+    if (!a.constraints.length) out.push({ level: 'mid', title: '缺少可验证的约束', fix: '至少给出字数、格式、语气或禁用项中的两项。' });
+    if (!a.output.explicit) out.push({ level: 'mid', title: '输出格式未指定', fix: '写明交付物形式（表格 / 清单 / 邮件 / Markdown）与结构。' });
+    if (!a.output.length) out.push({ level: 'low', title: '篇幅未约束', fix: '给出字数或段落数，避免回答过长或过短。' });
+    if (a.stats.longSentences) out.push({ level: 'low', title: '存在 ' + a.stats.longSentences + ' 个过长句子', fix: '把一句话拆成「背景 + 要求」两句，降低模型漏读风险。' });
+    if (a.redundancy.items.length) out.push({ level: 'low', title: '发现 ' + a.redundancy.items.length + ' 处冗余表达', fix: '重复句、口头语和重复标点已在新版本中清理。' });
+    if (a.stats.vagueWords) out.push({ level: 'low', title: '有 ' + a.stats.vagueWords + ' 处模糊表述', fix: '把「尽量 / 一些 / 合适」换成可检查的数字或标准。' });
+    if (!a.role.value) out.push({ level: 'low', title: '未指定专家角色（已自动补充）', fix: '优化版会按任务领域补一个角色；可在「校正解析」里改成你自己的身份。' });
+
+    var order = { high: 0, mid: 1, low: 2 };
+    out.sort(function (x, y) { return order[x.level] - order[y.level]; });
+    return out.slice(0, 8);
+  }
+
+  /* ------------------------------------------------------------------ *
+   * Tokenization & diff
+   * ------------------------------------------------------------------ */
+
+  var segmenterCache = Object.create(null);
+  function segmentWords(text, language) {
+    var s = String(text == null ? '' : text);
+    if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+      try {
+        var loc = language === 'zh' ? 'zh-CN' : 'en';
+        var seg = segmenterCache[loc] || (segmenterCache[loc] = new Intl.Segmenter(loc, { granularity: 'word' }));
+        var out = [];
+        var it = seg.segment(s);
+        for (var part of it) out.push(part.segment);
+        return out;
+      } catch (e) { /* fall through */ }
+    }
+    return s.match(/[\u3400-\u4dbf\u4e00-\u9fff]|[A-Za-z0-9_']+|\s+|[^\s]/g) || [];
+  }
+
+  function diffTokens(a, b) {
+    var out = [];
+
+    function walk(a0, a1, b0, b1, level) {
+      var pre = 0;
+      while (a0 + pre < a1 && b0 + pre < b1 && a[a0 + pre] === b[b0 + pre]) pre++;
+      if (pre) { out.push({ type: 'equal', a0: a0, a1: a0 + pre, b0: b0, b1: b0 + pre }); a0 += pre; b0 += pre; }
+
+      var suf = 0;
+      while (a1 - suf > a0 && b1 - suf > b0 && a[a1 - 1 - suf] === b[b1 - 1 - suf]) suf++;
+      var aEnd = a1 - suf, bEnd = b1 - suf;
+
+/* ===== 中间部分省略（按登记要求提交前 30 页与后 30 页） ===== */
+.badge-inferred { background: var(--amber-soft); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 28%, transparent); }
+.badge-missing { background: var(--rose-soft); color: var(--rose); border-color: color-mix(in srgb, var(--rose) 26%, transparent); }
+.badge-suggest { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 28%, transparent); }
+
+.quality-bars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 26px; }
+.qbar { display: grid; grid-template-columns: 68px minmax(0, 1fr) 30px; align-items: center; gap: 9px; }
+.qbar span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.qbar i { height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .07); overflow: hidden; display: block; }
+html[data-theme="light"] .qbar i { background: rgba(15, 23, 42, .07); }
+.qbar i::after { content: ""; display: block; width: var(--w, 0%); height: 100%; border-radius: inherit; background: var(--grad); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+.qbar b { font-size: 10.5px; color: var(--faint); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------------- Field cards ---------------- */
+.field-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(206px, 1fr));
+  gap: 10px; padding: 0 24px;
+}
+.field-card {
+  position: relative; padding: 14px 14px 13px;
+  border: 1px solid var(--line); border-radius: 13px;
+  background: rgba(255, 255, 255, .018);
+  display: flex; flex-direction: column; gap: 7px;
+  transition: .18s ease; text-align: left;
+}
+.field-card:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .035); transform: translateY(-1px); }
+.field-card.wide { grid-column: span 2; }
+.field-card.missing { border-style: dashed; }
+.fc-head { display: flex; align-items: center; gap: 8px; }
+.fc-ico {
+  width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--indigo-soft); color: var(--indigo);
+}
+.fc-ico svg { width: 14px; height: 14px; }
+.fc-label { font-size: 11px; font-weight: 650; color: var(--muted); letter-spacing: .04em; }
+.fc-head .badge { margin-left: auto; }
+.fc-value { font-size: 13.5px; font-weight: 550; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+.fc-value.empty { color: var(--faint); font-weight: 450; }
+.fc-evidence {
+  font-size: 10.5px; color: var(--faint); line-height: 1.45;
+  padding-top: 7px; border-top: 1px dashed var(--line);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.fc-evidence b { color: var(--muted); font-weight: 600; }
+.field-card .fc-edit { position: absolute; top: 10px; right: 10px; opacity: 0; }
+.field-card:hover .fc-edit { opacity: 1; }
+.fc-edit { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); }
+.fc-edit svg { width: 12px; height: 12px; }
+.fc-edit:hover { color: var(--text); border-color: var(--line-strong); }
+
+/* ---------------- Issues ---------------- */
+.issues { margin: 16px 24px 0; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(251, 191, 36, .035); }
+.issues-head { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 650; color: var(--amber); margin-bottom: 7px; }
+.issues-head svg { width: 14px; height: 14px; }
+.issues ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.issues li { font-size: 12px; color: var(--text-soft); display: flex; gap: 8px; line-height: 1.55; }
+.issues li::before { content: ""; flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--amber); margin-top: 8px; }
+.issues li b { color: var(--text); font-weight: 600; }
+.issues li span { color: var(--muted); }
+
+/* ---------------- Result ---------------- */
+.result { overflow: visible; }
+.result-head { align-items: center; }
+.result-actions { display: flex; gap: 6px; }
+.menu-wrap { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30;
+  width: 208px; padding: 6px;
+  border: 1px solid var(--line-strong); border-radius: 12px;
+  background: var(--panel-2); box-shadow: var(--shadow-lg);
+  animation: pop .16s ease both;
+}
+@keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: none; } }
+.menu button {
+  width: 100%; display: flex; align-items: center; gap: 9px;
+  padding: 8px 9px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-soft); font-size: 12.5px; text-align: left;
+}
+.menu button:hover { background: rgba(255, 255, 255, .05); color: var(--text); }
+.menu button svg { width: 15px; height: 15px; color: var(--muted); }
+.menu button span { display: flex; align-items: baseline; gap: 8px; flex: 1; }
+.menu button em { font-style: normal; font-size: 10px; color: var(--faint); margin-left: auto; }
+.btn .chev { width: 12px; height: 12px; margin-left: -2px; color: var(--faint); }
+
+.version-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 14px 24px 0; flex-wrap: wrap;
+}
+.version-timeline { display: flex; align-items: center; gap: 0; flex-wrap: wrap; }
+.v-chip {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  height: 28px; padding: 0 11px; border-radius: 99px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--muted); font-size: 11.5px; font-weight: 600;
+  transition: .16s ease; white-space: nowrap;
+}
+.v-chip + .v-chip { margin-left: 18px; }
+.v-chip + .v-chip::before {
+  content: ""; position: absolute; left: -13px; top: 50%;
+  width: 8px; height: 1px; background: var(--line-strong);
+}
+.v-chip:hover { color: var(--text); border-color: var(--line-strong); }
+.v-chip.active { color: #061018; background: var(--grad); border-color: transparent; box-shadow: 0 8px 20px -10px rgba(124, 156, 255, .7); }
+.v-chip small { font-size: 9.5px; opacity: .7; font-weight: 500; }
+.version-note { font-size: 11px; color: var(--faint); }
+
+.tabs { display: flex; gap: 4px; padding: 14px 24px 0; border-bottom: 1px solid var(--line); }
+.tab {
+  position: relative; height: 38px; padding: 0 14px;
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 600;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); }
+.tab.active::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; border-radius: 2px; background: var(--grad); }
+.tab-pane { display: none; padding: 18px 24px 4px; }
+.tab-pane.active { display: block; animation: fade .2s ease both; }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.preview-meter {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px;
+  padding: 10px 13px; margin-bottom: 14px;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: rgba(255, 255, 255, .018);
+  font-size: 11px; color: var(--muted);
+}
+.meter-item b { color: var(--text); font-size: 12px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.meter-note { margin-left: auto; color: var(--faint); font-size: 10.5px; }
+
+.prompt-body {
+  position: relative;
+  padding: 20px 22px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-soft) 55%, transparent);
+  font-size: 14px; line-height: 1.85; color: var(--text-soft);
+  max-height: none; overflow: visible;
+}
+html[data-theme="light"] .prompt-body { background: #fcfdff; }
+.prompt-body h3 {
+  margin: 22px 0 8px; padding-left: 11px;
+  font-size: 12px; font-weight: 700; letter-spacing: .08em;
+  color: var(--indigo); text-transform: uppercase;
+  border-left: 2px solid var(--indigo);
+  line-height: 1.3;
+}
+.prompt-body h3:first-child { margin-top: 0; }
+.prompt-body p { margin: 0 0 6px; }
+.prompt-body ul, .prompt-body ol { margin: 2px 0 10px; padding-left: 20px; }
+.prompt-body li { margin: 3px 0; }
+.prompt-body li::marker { color: var(--faint); }
+.prompt-body hr { border: 0; height: 1px; background: var(--line); margin: 18px 0 12px; }
+.prompt-body .lead { color: var(--text); font-weight: 550; }
+.prompt-body .check-item { display: flex; gap: 8px; align-items: flex-start; }
+.prompt-body .check-item::before {
+  content: ""; flex: none; width: 13px; height: 13px; margin-top: 4px;
+  border-radius: 4px; border: 1px solid var(--line-strong);
+}
+.prompt-table-wrap { margin: 4px 0 12px; overflow-x: auto; border: 1px solid var(--line); border-radius: 9px; }
+.prompt-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12.5px; line-height: 1.6; }
+.prompt-table th, .prompt-table td { padding: 7px 10px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.prompt-table th:nth-child(1), .prompt-table td:nth-child(1) { width: 48%; }
+.prompt-table th:nth-child(2), .prompt-table td:nth-child(2) { width: 16%; white-space: nowrap; }
+.prompt-table th:nth-child(3), .prompt-table td:nth-child(3) { width: 36%; }
+.prompt-table th { color: var(--faint); font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; background: rgba(255, 255, 255, .025); white-space: nowrap; }
+.prompt-table tr:last-child td { border-bottom: 0; }
+.prompt-table td:first-child { color: var(--text-soft); }
+html[data-theme="light"] .prompt-table th { background: rgba(15, 23, 42, .035); }
+@media (max-width: 600px) {
+  .prompt-table th, .prompt-table td { padding: 6px 7px; }
+  .prompt-table th:nth-child(1), .prompt-table td:nth-child(1) { width: 46%; }
+  .prompt-table th:nth-child(2), .prompt-table td:nth-child(2) { width: 17%; }
+  .prompt-table th:nth-child(3), .prompt-table td:nth-child(3) { width: 37%; }
+}
+
+/* ---------------- Diff ---------------- */
+.diff-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.diff-toolbar label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--faint); }
+.diff-toolbar select {
+  height: 30px; padding: 0 24px 0 9px; border-radius: 8px;
+  border: 1px solid var(--line); background: rgba(0, 0, 0, .14); color: var(--text-soft);
+  font-size: 11.5px; appearance: none; -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--faint) 50%), linear-gradient(135deg, var(--faint) 50%, transparent 50%);
+  background-position: calc(100% - 12px) 13px, calc(100% - 8px) 13px;
+  background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+}
+html[data-theme="light"] .diff-toolbar select { background-color: #fff; }
+.diff-toolbar select:focus { outline: none; border-color: var(--indigo); }
+.diff-arrow { width: 14px; height: 14px; color: var(--faint); }
+.diff-legend { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; color: var(--faint); }
+.diff-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; margin-left: 7px; }
+.lg-del { background: rgba(251, 113, 133, .55); }
+.lg-ins { background: rgba(94, 234, 212, .55); }
+
+.diff-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.dstat {
+  display: inline-flex; align-items: baseline; gap: 5px;
+  padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line);
+  font-size: 10.5px; color: var(--muted);
+}
+.dstat b { font-size: 12px; color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+.dstat.del b { color: var(--rose); }
+.dstat.ins b { color: var(--teal); }
+
+.diff-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.diff-pane { min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: rgba(0, 0, 0, .1); }
+html[data-theme="light"] .diff-pane { background: #fbfcff; }
+.diff-pane-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 12px; border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .025);
+  font-size: 11px; font-weight: 650; color: var(--text-soft);
+}
+.diff-pane-head small { font-size: 10px; color: var(--faint); font-weight: 500; }
+.diff-pre {
+  margin: 0; padding: 14px; max-height: 680px; overflow: auto;
+  font-family: var(--sans); font-size: 12.5px; line-height: 1.8;
+  white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text-soft);
+}
+.tok-del { background: rgba(251, 113, 133, .17); color: #ffb3c0; border-radius: 3px; text-decoration: line-through; text-decoration-color: rgba(251, 113, 133, .55); }
+.tok-ins { background: rgba(94, 234, 212, .15); color: #8ff5e4; border-radius: 3px; }
+html[data-theme="light"] .tok-del { color: #be123c; background: rgba(225, 29, 72, .1); }
+html[data-theme="light"] .tok-ins { color: #0f766e; background: rgba(13, 148, 136, .1); }
+
+/* ---------------- Changes ---------------- */
+.changes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.change-col { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: rgba(255, 255, 255, .015); }
+.change-col h3, .redundancy h3 { display: flex; align-items: center; gap: 7px; margin: 0 0 9px; font-size: 11.5px; font-weight: 650; color: var(--text-soft); }
+.dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex: none; }
+.dot-rose { background: var(--rose); }
+.dot-teal { background: var(--teal); }
+.change-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.change-list li {
+  font-size: 11.5px; line-height: 1.55; color: var(--muted);
+  padding: 5px 8px; border-radius: 6px; background: rgba(0, 0, 0, .12);
+  overflow-wrap: anywhere;
+}
+html[data-theme="light"] .change-list li { background: rgba(15, 23, 42, .035); }
+.change-list li.del { border-left: 2px solid color-mix(in srgb, var(--rose) 55%, transparent); }
+.change-list li.ins { border-left: 2px solid color-mix(in srgb, var(--teal) 55%, transparent); }
+.change-list li.empty { color: var(--faint); font-style: italic; background: transparent; }
+.redundancy { margin-top: 14px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.redundancy-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.rchip { font-size: 10.5px; color: var(--muted); padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); background: rgba(255, 255, 255, .025); }
+.rchip b { color: var(--text); font-weight: 650; }
+
+/* ---------------- Result foot ---------------- */
+.result-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-top: 16px; padding: 14px 24px 18px; border-top: 1px solid var(--line);
+}
+.foot-hint { display: flex; align-items: center; gap: 7px; font-size: 10.5px; color: var(--faint); max-width: 520px; line-height: 1.45; }
+.foot-hint svg { width: 13px; height: 13px; color: var(--indigo); }
+.foot-actions { display: flex; gap: 8px; }
+
+/* ---------------- Empty state ---------------- */
+.empty-state { margin-top: 26px; }
+.empty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.empty-grid article {
+  position: relative; padding: 20px;
+  border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(255, 255, 255, .015);
+}
+.step-no { font-family: var(--serif); font-size: 13px; color: var(--indigo); letter-spacing: .1em; }
+.empty-grid h3 { margin: 9px 0 6px; font-size: 13.5px; font-weight: 650; }
+.empty-grid p { margin: 0; font-size: 11.5px; color: var(--muted); line-height: 1.7; }
+.empty-note {
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+  margin-top: 18px; font-size: 11px; color: var(--faint);
+}
+.empty-note svg { width: 14px; height: 14px; color: var(--teal); }
+
+/* ---------------- Footer ---------------- */
+.footer {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+  padding: 22px 20px 28px; border-top: 1px solid var(--line);
+  font-size: 10.5px; color: var(--faint);
+}
+.footer b { color: var(--muted); font-weight: 650; }
+.footer-dot { opacity: .5; }
+.footer-link {
+  border: 0; background: none; padding: 2px 4px; margin: 0;
+  font: inherit; color: var(--muted); cursor: pointer; border-radius: 4px;
+}
+.footer-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------------- About / privacy ---------------- */
+.about-body { display: grid; gap: 15px; }
+.about-hero { display: flex; align-items: center; gap: 12px; }
+.about-mark {
+  width: 46px; height: 46px; border-radius: 13px; flex: 0 0 auto;
+  display: grid; place-items: center; background: var(--grad); color: #061018;
+  box-shadow: 0 10px 24px -12px rgba(92, 200, 255, .7);
+}
+.about-mark svg { width: 25px; height: 25px; }
+.about-hero strong { display: block; font-size: 15px; letter-spacing: .01em; }
+.about-hero span { display: block; margin-top: 2px; font-size: 9.5px; letter-spacing: .18em; color: var(--faint); }
+.about-version { margin-left: auto; font-family: var(--mono); font-size: 12px; color: var(--teal); }
+.about-lead { margin: 0; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+.about-facts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 0;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line);
+}
+.about-facts > div { padding: 9px 12px; background: rgba(255, 255, 255, .022); }
+.about-facts dt { font-size: 9.5px; letter-spacing: .08em; color: var(--faint); text-transform: uppercase; }
+.about-facts dd { margin: 4px 0 0; font-size: 11.5px; color: var(--text); line-height: 1.5; }
+.privacy-box { padding: 13px 15px; border: 1px solid rgba(94, 234, 212, .16); border-radius: 10px; background: rgba(94, 234, 212, .045); }
+.privacy-box h3 { margin: 0 0 7px; font-size: 12px; color: var(--teal); }
+.privacy-box ul { margin: 0; padding-left: 16px; display: grid; gap: 5px; }
+.privacy-box li { font-size: 11.5px; line-height: 1.65; color: var(--muted); }
+.privacy-box code { font-family: var(--mono); font-size: 10.5px; color: var(--text); }
+.about-note { margin: 0; font-size: 10.5px; line-height: 1.6; color: var(--faint); }
+
+/* ---------------- Drawer ---------------- */
+.drawer-overlay { position: fixed; inset: 0; z-index: 60; background: rgba(2, 4, 8, .62); backdrop-filter: blur(2px); animation: fade .2s ease both; }
+.drawer {
+  position: fixed; top: 0; right: 0; bottom: 0; z-index: 70;
+  width: min(420px, 92vw);
+  display: flex; flex-direction: column;
+  background: var(--panel); border-left: 1px solid var(--line-strong);
+  box-shadow: -40px 0 80px -40px rgba(0, 0, 0, .8);
+  transform: translateX(102%); visibility: hidden;
+  transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility .28s;
+}
+.drawer.open { transform: none; visibility: visible; }
+.drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 20px 14px; border-bottom: 1px solid var(--line); }
+.drawer-head h2 { margin: 0 0 3px; font-size: 15px; }
+.drawer-head p { margin: 0; font-size: 11px; color: var(--muted); }
+.drawer-body { flex: 1; overflow: auto; padding: 12px; display: grid; gap: 8px; align-content: start; }
+.drawer-foot { padding: 12px 16px 16px; border-top: 1px solid var(--line); }
+.hist-item {
+  text-align: left; width: 100%;
+  padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .02);
+  display: grid; gap: 5px; transition: .16s ease;
+}
+.hist-item:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .045); }
+.hist-item .hi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.hist-item .hi-top b { font-size: 11px; color: var(--indigo); font-weight: 650; }
+.hist-item .hi-text { font-size: 11.5px; color: var(--text-soft); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hist-item time { font-size: 10px; color: var(--faint); }
+.hist-empty { text-align: center; padding: 50px 20px; color: var(--faint); font-size: 12px; display: grid; gap: 8px; justify-items: center; }
+.hist-empty svg { width: 26px; height: 26px; opacity: .5; }
+
+/* ---------------- Modal ---------------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(2, 4, 8, .66); backdrop-filter: blur(4px);
+  animation: fade .18s ease both;
+}
+.modal {
+  width: min(560px, 100%); max-height: 88vh; overflow: auto;
+  border: 1px solid var(--line-strong); border-radius: 18px;
+  background: var(--panel); box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .9);
+  animation: modalIn .22s cubic-bezier(.2, .8, .2, 1) both;
+}
+.modal-lg { width: min(780px, 100%); }
+@keyframes modalIn { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: none; } }
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+.modal-head h2 { margin: 0 0 3px; font-size: 16px; }
+.modal-head p { margin: 0; font-size: 11.5px; color: var(--muted); }
+.modal-body { padding: 18px 22px; }
+.modal-foot { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 22px 18px; border-top: 1px solid var(--line); }
+.modal-foot > div { display: flex; gap: 8px; }
+.modal-hint { font-size: 10.5px; color: var(--faint); }
+.example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 18px 22px 22px; }
+.example-card {
+  text-align: left; padding: 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .02);
+  display: grid; gap: 6px; transition: .16s ease;
+}
+.example-card:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, .045); transform: translateY(-1px); }
+.example-card b { font-size: 12.5px; font-weight: 650; }
+.example-card span { font-size: 11px; color: var(--muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.example-card em { font-style: normal; font-size: 10px; color: var(--indigo); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field.span-2 { grid-column: span 2; }
+.field > span { font-size: 10.5px; font-weight: 650; letter-spacing: .04em; color: var(--faint); }
+.field input, .field textarea {
+  width: 100%; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: rgba(0, 0, 0, .14); color: var(--text);
+  font-size: 12.5px; line-height: 1.6; resize: vertical;
+}
+html[data-theme="light"] .field input, html[data-theme="light"] .field textarea { background: #fff; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px var(--indigo-soft); }
+
+/* ---------------- Toast ---------------- */
+.toast-host { position: fixed; right: 20px; bottom: 20px; z-index: 100; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; }
+.toast {
+  display: flex; align-items: center; gap: 8px;
+  max-width: 360px; padding: 10px 14px;
+  border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--panel-2); color: var(--text-soft);
+  box-shadow: var(--shadow-lg); font-size: 12px;
+  animation: toastIn .22s ease both;
+}
+.toast svg { width: 15px; height: 15px; color: var(--teal); }
+.toast.error svg { color: var(--rose); }
+.toast.info svg { color: var(--indigo); }
+.toast.out { animation: toastOut .2s ease both; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(6px); } }
+
+/* ---------------- Print ---------------- */
+.print-area { display: none; }
+@media print {
+  body { background: #fff; color: #111; }
+  body::before, body::after { display: none; }
+  .topbar, .hero, .composer, .loading, .workspace, .empty-state, .footer,
+  .drawer, .drawer-overlay, .modal-backdrop, .toast-host, .sprite { display: none !important; }
+  .print-area { display: block; padding: 0; }
+  .print-area h1 { font-size: 20pt; margin: 0 0 4pt; }
+  .print-area h2 { font-size: 12pt; margin: 16pt 0 6pt; border-bottom: 1px solid #ddd; padding-bottom: 3pt; }
+  .print-area .meta { font-size: 9pt; color: #666; margin-bottom: 12pt; }
+  .print-area pre { white-space: pre-wrap; font-size: 9.5pt; line-height: 1.6; font-family: ui-monospace, Consolas, monospace; }
+  .print-area .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .hero-points { grid-template-columns: repeat(3, 1fr); }
+  .hero-points li { align-items: flex-start; }
+  .empty-grid { grid-template-columns: 1fr; }
+  .field-grid { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .field-card.wide { grid-column: span 2; }
+}
+
+@media (max-width: 760px) {
+  :root { --topbar-h: 60px; }
+  .main { padding-top: 24px; }
+  .hero-points { grid-template-columns: 1fr; }
+  .score-row { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .score-copy { width: 100%; }
+  .quality-bars { text-align: left; }
+  .field-grid { grid-template-columns: 1fr 1fr; padding: 0 16px; }
+  .field-card.wide { grid-column: span 2; }
+  .panel-head, .version-bar, .tabs, .tab-pane, .result-foot { padding-left: 16px; padding-right: 16px; }
+  .score-row { padding-left: 16px; padding-right: 16px; }
+  .issues { margin-left: 16px; margin-right: 16px; }
+  .diff-panes { grid-template-columns: 1fr; }
+  .diff-pane .diff-pre { max-height: 280px; }
+  .changes-grid { grid-template-columns: 1fr; }
+  .controls { gap: 10px; }
+  #btnOptimize { width: 100%; margin-left: 0; margin-top: 4px; }
+  .composer-head { flex-direction: column; gap: 6px; }
+  .composer-head-right { width: 100%; justify-content: space-between; }
+  .result-head { flex-direction: column; align-items: flex-start; }
+  .result-actions { width: 100%; justify-content: flex-end; }
+  .foot-actions { width: 100%; }
+  .foot-actions .btn { flex: 1; }
+  .example-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.span-2 { grid-column: span 1; }
+  .about-facts { grid-template-columns: 1fr; }
+  .modal-foot { flex-wrap: wrap; }
+  .modal-foot > div { flex-wrap: wrap; justify-content: flex-end; }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: clamp(20px, 6.2vw, 28px); }
+  .topbar { padding-left: 12px; padding-right: 12px; }
+  .brand { gap: 9px; }
+  .brand-text strong { font-size: 14.5px; }
+  .field-grid { grid-template-columns: 1fr; }
+  .field-card.wide { grid-column: span 1; }
+  .quality-bars { grid-template-columns: 1fr; }
+  .controls { display: grid; grid-template-columns: 1fr 1fr; align-items: end; }
+  .control { min-width: 0; }
+  .segmented { width: 100%; }
+  .segmented button { flex: 1; padding: 0 6px; }
+  .advanced { grid-column: 1 / -1; }
+  #btnOptimize { grid-column: 1 / -1; width: 100%; margin-left: 0; margin-top: 4px; }
+  .advanced-body { left: 0; right: auto; width: min(280px, calc(100vw - 32px)); }
+  .select-wrap, .select-wrap select { width: 100%; }
+  .textarea-foot .privacy { display: none; }
+  .brand-text span { display: none; }
+  .preview-meter .meter-note { margin-left: 0; width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* ===== FILE: electron/main.js ===== */
+'use strict';
+
+const {
+  app,
+  BrowserWindow,
+  Menu,
+  dialog,
+  shell,
+  ipcMain,
+  protocol,
+  session,
+  screen
+} = require('electron');
+const path = require('node:path');
+const fs = require('node:fs');
+const fsp = require('node:fs/promises');
+
+const APP_ID = 'com.promptatelier.app';
+const ROOT = path.join(__dirname, '..');
+const IS_SMOKE = process.argv.includes('--smoke-test');
+const IS_MAC = process.platform === 'darwin';
+
+if (process.argv.includes('--version')) {
+  process.stdout.write(app.getVersion() + '\n');
+  app.exit(0);
+}
+
+// A closed stdout pipe (common when a launcher detaches the process) must
+// never surface as an application crash or poison the smoke-test result.
+for (const stream of [process.stdout, process.stderr]) {
+  stream.on('error', (err) => {
+    if (err && err.code === 'EPIPE') return;
+  });
+}
+
+let mainWindow = null;
+let logFile = null;
+let smokeTimer = null;
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: 'app',
+    privileges: {
+      standard: true,
+      secure: true,
+      supportFetchAPI: true,
+      corsEnabled: true,
+      stream: true
+    }
+  }
+]);
+
+/* ------------------------------------------------------------------ */
+/* logging                                                             */
+/* ------------------------------------------------------------------ */
+
+function ensureLogFile() {
+  if (logFile) return logFile;
+  try {
+    const dir = path.join(app.getPath('userData'), 'logs');
+    fs.mkdirSync(dir, { recursive: true });
+    logFile = path.join(dir, 'main.log');
+    try {
+      const stat = fs.statSync(logFile);
+      if (stat.size > 2 * 1024 * 1024) {
+        fs.renameSync(logFile, path.join(dir, 'main.old.log'));
+      }
+    } catch (_) { /* first run */ }
+  } catch (err) {
+    console.error('[log] cannot create log file:', err);
+  }
+  return logFile;
+}
+
+function log(level, message, extra) {
+  const line = [
+    new Date().toISOString(),
+    level.toUpperCase(),
+    message,
+    extra === undefined ? '' : typeof extra === 'string' ? extra : JSON.stringify(extra)
+  ].filter(Boolean).join(' ');
+  if (level === 'error') console.error(line);
+  else console.log(line);
+  const file = ensureLogFile();
+  if (!file) return;
+  try {
+    fs.appendFileSync(file, line + '\n');
+  } catch (_) { /* logging must never crash the app */ }
+}
+
+function logError(context, err) {
+  let detail;
+  if (err === undefined || err === null) detail = 'unknown';
+  else if (typeof err === 'string') detail = err;
+  else if (err.stack) detail = err.stack;
+  else {
+    try { detail = JSON.stringify(err); } catch (_) { detail = String(err); }
+  }
+  log('error', context, detail);
+}
+
+process.on('uncaughtException', (err) => logError('uncaughtException', err));
+process.on('unhandledRejection', (reason) => logError('unhandledRejection', reason));
+
+/* ------------------------------------------------------------------ */
+/* window state                                                        */
+/* ------------------------------------------------------------------ */
+
+function statePath() {
+  return path.join(app.getPath('userData'), 'window-state.json');
+}
+
+function loadWindowState() {
+  const fallback = { width: 1320, height: 880 };
+  try {
+    const raw = JSON.parse(fs.readFileSync(statePath(), 'utf8'));
+    const width = Math.max(880, Math.min(2400, Math.round(Number(raw.width))));
+    const height = Math.max(620, Math.min(1600, Math.round(Number(raw.height))));
+    if (!Number.isFinite(width) || !Number.isFinite(height)) return fallback;
+    let x = Number.isFinite(raw.x) ? Math.round(raw.x) : undefined;
+    let y = Number.isFinite(raw.y) ? Math.round(raw.y) : undefined;
+    if (x !== undefined && y !== undefined) {
+      const visible = screen.getAllDisplays().some((display) => {
+        const area = display.workArea;
+        return x + width > area.x + 80 && x < area.x + area.width - 80 &&
+          y + height > area.y + 80 && y < area.y + area.height - 80;
+      });
+      if (!visible) { x = undefined; y = undefined; }
+    }
+    return { width, height, x, y, maximized: !!raw.maximized };
+  } catch (_) {
+    return fallback;
+  }
+}
+
+function saveWindowState(win) {
+  if (!win || win.isDestroyed()) return;
+  try {
+    const bounds = win.isMaximized() ? win.getNormalBounds() : win.getBounds();
+    fs.writeFileSync(statePath(), JSON.stringify({
+      x: bounds.x,
+      y: bounds.y,
+      width: bounds.width,
+      height: bounds.height,
+      maximized: win.isMaximized()
+    }, null, 2));
+  } catch (err) {
+    logError('saveWindowState', err);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* custom app:// protocol                                              */
+/* ------------------------------------------------------------------ */
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8'
+};
+
+async function serveAppProtocol(request) {
+  try {
+    const url = new URL(request.url);
+    let pathname = decodeURIComponent(url.pathname || '/');
+    if (pathname === '/' || pathname === '') pathname = '/index.html';
+    const target = path.normalize(path.join(ROOT, pathname));
+    const rootPrefix = ROOT.endsWith(path.sep) ? ROOT : ROOT + path.sep;
+    if (!target.startsWith(rootPrefix)) {
+      return new Response('Forbidden', { status: 403 });
+    }
+    const data = await fsp.readFile(target);
+    const type = MIME[path.extname(target).toLowerCase()] || 'application/octet-stream';
+    return new Response(data, {
+      status: 200,
+      headers: {
+        'Content-Type': type,
+        'Cache-Control': 'no-cache',
+        'X-Content-Type-Options': 'nosniff'
+      }
+    });
+  } catch (err) {
+    if (err && err.code !== 'ENOENT') logError('serveAppProtocol', err);
+    return new Response('Not found', { status: 404 });
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* menu                                                                */
+/* ------------------------------------------------------------------ */
+
+function sendToRenderer(channel) {
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.webContents.send('app:menu', channel);
+  }
+}
+
+function showAbout() {
+  if (!mainWindow) return;
+  dialog.showMessageBox(mainWindow, {
+    type: 'info',
+    title: '关于提示词工坊',
+    message: `提示词工坊 · Prompt Atelier ${app.getVersion()}`,
+    detail: [
+      '把口语化需求拆成目标、范围、受众、约束与输出格式，',
+      '并生成结构清晰、可直接执行的提示词。',
+      '',
+      '本地优先：不联网、不上传原文、无账号、无广告。',
+      '解析与生成全部在本机完成；历史记录仅保存在本机。',
+      '',
+      `Electron ${process.versions.electron} · Chromium ${process.versions.chrome}`,
+      '许可：MIT'
+    ].join('\n'),
+    buttons: ['确定', '打开日志目录'],
+    defaultId: 0,
+    cancelId: 0,
+    noLink: true
+  }).then((result) => {
+    if (result.response === 1) openLogsFolder();
+  }).catch((err) => logError('showAbout', err));
+}
+
+async function openLogsFolder() {
+  const dir = path.join(app.getPath('userData'), 'logs');
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    const error = await shell.openPath(dir);
+    if (error) log('warn', 'openLogsFolder failed', error);
+  } catch (err) {
+    logError('openLogsFolder', err);
+  }
+}
+
+function buildMenu() {
+  const template = [
+    {
+      label: '文件',
+      submenu: [
+        { label: '新建提示词', accelerator: 'CmdOrCtrl+N', click: () => sendToRenderer('new') },
+        { type: 'separator' },
+        IS_MAC ? { role: 'close', label: '关闭窗口' } : { role: 'quit', label: '退出' }
+      ]
+    },
+    {
+      label: '编辑',
+      submenu: [
+        { role: 'undo', label: '撤销' },
+        { role: 'redo', label: '重做' },
+        { type: 'separator' },
+        { role: 'cut', label: '剪切' },
+        { role: 'copy', label: '复制' },
+        { role: 'paste', label: '粘贴' },
+        { role: 'selectAll', label: '全选' }
+      ]
+    },
+    {
+      label: '视图',
+      submenu: [
+        { role: 'reload', label: '重新加载' },
+        { type: 'separator' },
+        { role: 'resetZoom', label: '实际大小' },
+        { role: 'zoomIn', label: '放大' },
+        { role: 'zoomOut', label: '缩小' },
+        { type: 'separator' },
+        { role: 'togglefullscreen', label: '全屏' },
+        ...(app.isPackaged ? [] : [
+          { type: 'separator' },
+          { role: 'toggleDevTools', label: '开发者工具' }
+        ])
+      ]
+    },
+    {
+      label: '帮助',
+      submenu: [
+        { label: '隐私与数据说明', click: () => sendToRenderer('privacy') },
+        { label: '打开日志目录', click: openLogsFolder },
+        { type: 'separator' },
+        { label: '关于提示词工坊', click: showAbout }
+      ]
+    }
+  ];
+  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
+}
+
+/* ------------------------------------------------------------------ */
+/* downloads                                                           */
+/* ------------------------------------------------------------------ */
+
+function bindDownloads() {
+  session.defaultSession.on('will-download', (event, item, webContents) => {
+    const win = BrowserWindow.fromWebContents(webContents) || mainWindow;
+    const suggested = item.getFilename() || 'prompt-atelier-export.txt';
+    item.pause();
+    dialog.showSaveDialog(win, {
+      title: '保存导出文件',
+      defaultPath: path.join(app.getPath('downloads'), suggested),
+      buttonLabel: '保存',
+      filters: [
+        { name: 'Markdown', extensions: ['md'] },
+        { name: 'JSON', extensions: ['json'] },
+        { name: '文本', extensions: ['txt'] },
+        { name: '所有文件', extensions: ['*'] }
+      ]
+    }).then((result) => {
+      if (result.canceled || !result.filePath) {
+        item.cancel();
+        return;
+      }
+      item.setSavePath(result.filePath);
+      item.resume();
+      item.once('done', (_event, state) => {
+        log('info', 'download finished', { state, file: result.filePath });
+      });
+    }).catch((err) => {
+      logError('will-download', err);
+      item.cancel();
+    });
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* window                                                              */
+/* ------------------------------------------------------------------ */
+
+function createWindow() {
+  const state = loadWindowState();
+  mainWindow = new BrowserWindow({
+    width: state.width,
+    height: state.height,
+    x: state.x,
+    y: state.y,
+    minWidth: 880,
+    minHeight: 620,
+    show: false,
+    title: '提示词工坊 · Prompt Atelier',
+    backgroundColor: '#07090d',
+    icon: path.join(ROOT, 'assets', 'icon.ico'),
+    autoHideMenuBar: false,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      spellcheck: false,
+      devTools: !app.isPackaged,
+      additionalArguments: ['--app-version=' + app.getVersion()]
+    }
+  });
+
+  mainWindow.loadURL(IS_SMOKE
+    ? 'app://atelier/index.html?demo=1&instant=1'
+    : 'app://atelier/index.html');
+
+  mainWindow.once('ready-to-show', () => {
+    if (IS_SMOKE) return;
+    if (state.maximized) mainWindow.maximize();
+    mainWindow.show();
+    mainWindow.focus();
+  });
+
+  mainWindow.on('close', () => saveWindowState(mainWindow));
+  mainWindow.on('closed', () => { mainWindow = null; });
+
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https?:\/\//i.test(url)) shell.openExternal(url).catch((err) => logError('openExternal', err));
+    return { action: 'deny' };
+  });
+
+  mainWindow.webContents.on('will-navigate', (event, url) => {
+    if (!url.startsWith('app://atelier/')) {
+      event.preventDefault();
+      if (/^https?:\/\//i.test(url)) shell.openExternal(url).catch((err) => logError('openExternal', err));
+    }
+  });
+
+  mainWindow.webContents.on('will-attach-webview', (event) => event.preventDefault());
+
+  mainWindow.webContents.on('render-process-gone', (event, details) => {
+    logError('render-process-gone', details);
+    if (IS_SMOKE) { app.exit(1); return; }
+    dialog.showMessageBox(mainWindow, {
+      type: 'error',
+      title: '界面进程异常',
+      message: '提示词工坊的界面进程已停止。',
+      detail: `原因：${details.reason || 'unknown'}\n日志：${path.join(app.getPath('userData'), 'logs', 'main.log')}`,
+      buttons: ['重新加载', '退出'],
+      defaultId: 0,
+      cancelId: 1,
+      noLink: true
+    }).then((result) => {
+      if (result.response === 0 && mainWindow) mainWindow.reload();
+      else app.quit();
+    }).catch(() => app.quit());
+  });
+
+  mainWindow.webContents.on('unresponsive', () => {
+    log('warn', 'window unresponsive');
+  });
+
+  mainWindow.webContents.on('console-message', (event, level, message) => {
+    if (typeof level === 'number' && level >= 2) {
+      log('warn', 'renderer console', String(message).slice(0, 2000));
+    }
+  });
+
+  if (IS_SMOKE) runSmokeTest(mainWindow);
+}
+
+async function runSmokeTest(win) {
+  const timeout = setTimeout(() => {
+    log('error', 'smoke test timed out');
+    finishSmoke({ ok: false, error: 'timeout' });
+  }, 30000);
+
+  win.webContents.once('did-finish-load', async () => {
+    try {
+      await new Promise((resolve) => setTimeout(resolve, 1600));
+      const result = await win.webContents.executeJavaScript(`(function () {
+        var body = document.getElementById('promptBody');
+        var version = document.getElementById('appVersion');
+        return {
+          ok: !!(window.PromptEngine && body && body.innerText.length > 200),
+          title: document.title,
+          version: version ? version.textContent.trim() : '',
+          desktop: !!(window.desktop && window.desktop.isDesktop),
+          promptChars: body ? body.innerText.length : 0,
+          hasDemo: document.getElementById('workspace') ? !document.getElementById('workspace').hidden : false
+        };
+      })()`, true);
+      result.electron = process.versions.electron;
+      result.packaged = app.isPackaged;
+      clearTimeout(timeout);
+      finishSmoke(result);
+    } catch (err) {
+      clearTimeout(timeout);
+      logError('smoke test', err);
+      finishSmoke({ ok: false, error: String(err) });
+    }
+  });
+}
+
+function finishSmoke(result) {
+  const payload = JSON.stringify(result);
+  try {
+    fs.writeFileSync(path.join(app.getPath('temp'), 'prompt-atelier-smoke.json'), payload, 'utf8');
+  } catch (_) { /* ignore */ }
+  try {
+    process.stdout.write('SMOKE_RESULT ' + payload + '\n');
+  } catch (_) { /* detached console */ }
+  setTimeout(() => app.exit(result.ok ? 0 : 1), 120);
+}
+
+/* ------------------------------------------------------------------ */
+/* app lifecycle                                                       */
+/* ------------------------------------------------------------------ */
+
+const gotLock = app.requestSingleInstanceLock();
+if (!gotLock) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (!mainWindow) return;
+    if (mainWindow.isMinimized()) mainWindow.restore();
+    mainWindow.show();
+    mainWindow.focus();
+  });
+
+  app.whenReady().then(async () => {
+    app.setAppUserModelId(APP_ID);
+    ensureLogFile();
+    log('info', 'app ready', {
+      version: app.getVersion(),
+      electron: process.versions.electron,
+      chromium: process.versions.chrome,
+      packaged: app.isPackaged
+    });
+
+    protocol.handle('app', serveAppProtocol);
+    bindDownloads();
+    buildMenu();
+
+    // The renderer only needs clipboard write (copy buttons). Deny camera,
+    // microphone, geolocation, notifications, Bluetooth, USB and every other
+    // permission so the privacy statement is enforced by the runtime.
+    session.defaultSession.setPermissionRequestHandler((_wc, permission, callback) => {
+      callback(permission === 'clipboard-sanitized-write');
+    });
+    session.defaultSession.setPermissionCheckHandler((_wc, permission) => {
+      return permission === 'clipboard-sanitized-write';
+    });
+
+    ipcMain.handle('app:info', () => ({
+      version: app.getVersion(),
+      electron: process.versions.electron,
+      chrome: process.versions.chrome,
+      node: process.versions.node,
+      platform: process.platform,
+      arch: process.arch,
+      packaged: app.isPackaged,
+      userData: app.getPath('userData'),
+      logs: path.join(app.getPath('userData'), 'logs')
+    }));
+    ipcMain.handle('app:open-logs', () => { openLogsFolder(); return true; });
+    ipcMain.on('renderer:error', (_event, payload) => {
+      log('error', 'renderer reported', payload);
+    });
+
+    createWindow();
+
+    app.on('activate', () => {
+      if (BrowserWindow.getAllWindows().length === 0) createWindow();
+    });
+  }).catch((err) => {
+    logError('app.whenReady', err);
+    app.exit(1);
+  });
+
+  app.on('window-all-closed', () => {
+    if (!IS_MAC) app.quit();
+  });
+
+  app.on('before-quit', () => {
+    if (smokeTimer) clearTimeout(smokeTimer);
+    if (mainWindow) saveWindowState(mainWindow);
+    log('info', 'app quitting');
+  });
+}
+/* ===== FILE: electron/preload.js ===== */
+'use strict';
+
+const { contextBridge, ipcRenderer } = require('electron');
+
+function readArg(prefix) {
+  const hit = process.argv.find((item) => item.startsWith(prefix));
+  return hit ? hit.slice(prefix.length) : '';
+}
+
+contextBridge.exposeInMainWorld('desktop', {
+  isDesktop: true,
+  platform: process.platform,
+  version: readArg('--app-version='),
+  getInfo: () => ipcRenderer.invoke('app:info'),
+  openLogs: () => ipcRenderer.invoke('app:open-logs'),
+  logError: (message, stack) => {
+    ipcRenderer.send('renderer:error', {
+      message: String(message || '').slice(0, 4000),
+      stack: String(stack || '').slice(0, 8000),
+      at: new Date().toISOString()
+    });
+  },
+  onMenu: (handler) => {
+    if (typeof handler !== 'function') return () => {};
+    const listener = (_event, action) => handler(action);
+    ipcRenderer.on('app:menu', listener);
+    return () => ipcRenderer.removeListener('app:menu', listener);
+  }
+});
+/* ===== FILE: server.js ===== */
+#!/usr/bin/env node
+/**
+ * Prompt Atelier · tiny static server
+ * Usage: node server.js [--port 4173] [--open]
+ * Serves the current folder; no dependencies.
+ */
+'use strict';
+
+const http = require('http');
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+
+const ROOT = __dirname;
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.htm': 'text/html; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
+  '.mjs': 'text/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8',
+  '.map': 'application/json; charset=utf-8'
+};
+
+function argValue(name, fallback) {
+  const i = process.argv.indexOf(name);
+  if (i !== -1 && process.argv[i + 1]) return process.argv[i + 1];
+  return fallback;
+}
+
+const wantOpen = process.argv.includes('--open');
+const startPort = Number(argValue('--port', process.env.PORT || 4173)) || 4173;
+const HOST = '127.0.0.1';
+
+function send(res, code, body, type) {
+  res.writeHead(code, {
+    'Content-Type': type || 'text/plain; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff'
+  });
+  res.end(body);
+}
+
+const server = http.createServer((req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    send(res, 405, 'Method Not Allowed');
+    return;
+  }
+  let pathname;
+  try {
+    pathname = decodeURIComponent(new URL(req.url, 'http://' + HOST).pathname);
+  } catch (e) {
+    send(res, 400, 'Bad Request');
+    return;
+  }
+  if (pathname === '/' || pathname === '') pathname = '/index.html';
+  const target = path.normalize(path.join(ROOT, pathname));
+  if (!target.startsWith(ROOT + path.sep) && target !== ROOT) {
+    send(res, 403, 'Forbidden');
+    return;
+  }
+  fs.stat(target, (err, stat) => {
+    if (err || !stat.isFile()) {
+      send(res, 404, 'Not Found: ' + pathname);
+      return;
+    }
+    const type = MIME[path.extname(target).toLowerCase()] || 'application/octet-stream';
+    res.writeHead(200, {
+      'Content-Type': type,
+      'Content-Length': stat.size,
+      'Cache-Control': 'no-store'
+    });
+    if (req.method === 'HEAD') { res.end(); return; }
+    fs.createReadStream(target).pipe(res);
+  });
+});
+
+function openBrowser(url) {
+  if (process.platform === 'win32') {
+    spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsVerbatimArguments: true }).unref();
+  } else if (process.platform === 'darwin') {
+    spawn('open', [url], { detached: true, stdio: 'ignore' }).unref();
+  } else {
+    spawn('xdg-open', [url], { detached: true, stdio: 'ignore' }).unref();
+  }
+}
+
+let port = startPort;
+let attempts = 0;
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE' && attempts < 12) {
+    attempts += 1;
+    port += 1;
+    setTimeout(() => server.listen(port, HOST), 60);
+    return;
+  }
+  console.error('[prompt-atelier] server error:', err.message);
+  process.exit(1);
+});
+
+server.listen(port, HOST, () => {
+  const url = `http://${HOST}:${port}/`;
+  console.log('');
+  console.log('  提示词工坊 · Prompt Atelier');
+  console.log('  ' + url);
+  console.log('  按 Ctrl+C 停止');
+  console.log('');
+  if (wantOpen) openBrowser(url);
+});
+
+process.on('SIGINT', () => {
+  console.log('\n[prompt-atelier] stopped');
+  process.exit(0);
+});
+/* ===== FILE: tests/engine.test.js ===== */
+'use strict';
+/**
+ * Prompt Atelier engine tests — dependency-free.
+ * Run: node tests/engine.test.js
+ */
+const assert = require('assert');
+const E = require('../assets/engine.js');
+
+let passed = 0;
+const failures = [];
+
+function test(name, fn) {
+  try {
+    fn();
+    passed += 1;
+    console.log('  ok  ' + name);
+  } catch (err) {
+    failures.push({ name, err });
+    console.log('FAIL  ' + name);
+    console.log('      ' + err.message);
+  }
+}
+
+const marketing = '帮我写一个关于智能手表的推广文案，300字左右。目标受众是25-35岁的年轻上班族，语气轻松一点，不要太夸张，最好能突出续航和健康监测功能。输出要适合小红书风格。';
+const english = 'Write landing page copy for our new AI note-taking app. Audience: busy founders. Keep it under 150 words, friendly but professional, no hype. Output as three short sections with a headline.';
+const code = '你是一个资深的后端工程师，帮我审查这段用户登录接口的代码。重点看安全问题和异常处理，不要改业务逻辑，输出问题清单和修复建议。';
+
+console.log('\nPrompt Atelier · engine tests\n');
+
+test('中文营销样例：五要素完整', () => {
+  const a = E.analyze(marketing);
+  assert.equal(a.language, 'zh');
+  assert.ok(/推广文案/.test(a.goal.value), 'goal: ' + a.goal.value);
+  assert.equal(a.scope.value, '智能手表');
+  assert.ok(/25-35/.test(a.audience.value), 'audience: ' + a.audience.value);
+  assert.ok(a.constraints.length >= 3, 'constraints: ' + JSON.stringify(a.constraints));
+  assert.ok(/小红书/.test(a.output.form), 'output: ' + a.output.form);
+  assert.ok(a.quality.score >= 85, 'score: ' + a.quality.score);
+  assert.equal(a.quality.dims.length, 6);
+  assert.ok(a.issues.length >= 1);
+});
+
+test('中文营销样例：优化结果结构正确', () => {
+  const a = E.analyze(marketing);
+  const p = E.optimize(a, { strength: 'standard', depth: 1 });
+  assert.ok(p.includes('# 质量要求'), 'missing quality section');
+  assert.ok(!p.split('\n').some(line => /^#\s*忠于/.test(line)), 'labels array leaked into heading');
+  assert.ok(p.includes('# 任务目标'));
+  assert.ok(p.includes('# 背景与范围'));
+  assert.ok(p.includes('# 目标受众'));
+  assert.ok(p.includes('# 约束条件'));
+  assert.ok(p.includes('# 输出格式'));
+  assert.ok(p.includes('300'), 'length missing');
+  assert.ok(p.includes('小红书'), 'channel missing');
+  assert.ok(E.coverage(marketing, p) >= 85, 'coverage: ' + E.coverage(marketing, p));
+});
+
+test('英文样例：句子切分与本地化输出', () => {
+  const a = E.analyze(english);
+  assert.equal(a.language, 'en');
+  assert.ok(/^Write landing page copy/.test(a.goal.value), 'goal: ' + a.goal.value);
+  assert.ok(!/Keep it under/.test(a.goal.value), 'goal swallowed constraints');
+  assert.ok(a.constraints.some(c => /150|friendly|hype/i.test(c.text)), 'constraints: ' + JSON.stringify(a.constraints));
+  assert.ok(/busy founders/i.test(a.audience.value), 'audience: ' + a.audience.value);
+  const p = E.optimize(a, { strength: 'standard', depth: 1 });
+  assert.ok(p.includes('under 150 words') || p.includes('150 words'), 'english length missing');
+  assert.ok(!p.includes('：'), 'full-width colon in English output');
+  assert.ok(p.includes(': '), 'english separator missing');
+});
+
+test('角色与受众不串位', () => {
+  const a = E.analyze(code);
+  assert.equal(a.role.value, '资深的后端工程师');
+  assert.equal(a.audience.value, '开发团队');
+  const p = E.optimize(a, {});
+  assert.ok(!p.includes('一位一个'), 'duplicated role article');
+  assert.ok(p.includes('资深的后端工程师'));
+  assert.ok(/问题清单/.test(a.output.form), 'output: ' + a.output.form);
+  assert.ok(a.quality.score >= 75, 'score: ' + a.quality.score);
+});
+
+test('约束分类：偏好不被当成硬性要求', () => {
+  const a = E.analyze(marketing);
+  const pref = a.constraints.find(c => /续航/.test(c.text));
+  assert.ok(pref, 'missing battery constraint');
+  assert.equal(pref.kind, 'prefer');
+  const avoid = a.constraints.find(c => /夸张/.test(c.text));
+  assert.equal(avoid.kind, 'avoid');
+  const len = a.constraints.find(c => /300/.test(c.text));
+  assert.equal(len.kind, 'length');
+});
+
+test('口语清理：问候、致谢与重复句', () => {
+  const raw = '你好，帮我写个周报。\n\n帮我写个周报。\n\n谢谢！';
+  const a = E.analyze(raw);
+  assert.ok(!a.cleaned.includes('你好'), 'greeting left: ' + a.cleaned);
+  assert.ok(!a.cleaned.includes('谢谢'), 'thanks left: ' + a.cleaned);
+  assert.ok(a.redundancy.items.length >= 1, 'no redundancy found');
+  assert.ok(/周报/.test(a.goal.value), 'goal: ' + a.goal.value);
+});
+
+test('结构化提示词可再次解析并优化', () => {
+  const a = E.analyze(marketing);
+  const p1 = E.optimize(a, { strength: 'deep', depth: 2 });
+  const a2 = E.analyze(p1);
+  assert.equal(a2.fromStructure, true, 'not recognized as structured');
+  assert.ok(/推广文案/.test(a2.goal.value), 'goal: ' + a2.goal.value);
+  assert.ok(/25-35/.test((a2.audience && a2.audience.value) || ''), 'audience lost: ' + JSON.stringify(a2.audience));
+  assert.equal(a2.scope.value, '智能手表', 'scope lost: ' + JSON.stringify(a2.scope));
+  assert.equal(a2.role.value, '资深品牌文案策划', 'role duplicated prefix: ' + a2.role.value);
+  assert.ok(E.sections(p1).length >= 5);
+  const p2 = E.optimize(a2, { strength: 'standard', depth: 1 });
+  assert.ok(!p2.includes('一位一位'), 'duplicated role prefix in prompt');
+  assert.ok(p2.includes('# 质量要求'));
+  assert.ok(E.coverage(p1, p2) >= 70, 'coverage: ' + E.coverage(p1, p2));
+});
+
+test('周报样例：领导受众优先，内容清单进入范围', () => {
+  const w = E.analyze('帮我写个周报，就是这周做了用户增长活动、修了几个bug，还有下周计划。给领导看，简洁一点。');
+  assert.equal(w.audience.value, '领导');
+  assert.equal(w.audience.explicit, true);
+  assert.ok(w.scope.includes.includes('用户增长活动'));
+  assert.ok(w.scope.includes.includes('下周计划'));
+  assert.ok(/摘要|要点/.test(w.output.form), '周报不应被当成代码审查');
+  const p = E.optimize(w, {});
+  assert.ok(p.includes('高效沟通顾问'));
+  assert.ok(p.includes('覆盖：用户增长活动、修了几个bug、下周计划'));
+});
+
+test('diff：相同文本与改动文本', () => {
+  const same = E.diff('abc 中文', 'abc 中文');
+  assert.equal(same.stats.similarity, 100);
+  assert.equal(same.changes.added.length, 0);
+  assert.equal(same.changes.removed.length, 0);
+
+  const d = E.diff('帮我写周报，简洁一点', '帮我写一份周报，控制在 300 字内，语气正式');
+  assert.ok(d.stats.addedChars > 0);
+  assert.ok(d.stats.removedChars >= 0);
+  assert.ok(d.ops.some(op => op.type === 'insert'));
+
+  // Regression: delete ops must not own B tokens, and ops must reconstruct both sides.
+  const prompt = E.optimize(E.analyze(marketing), { depth: 1 });
+  const dd = E.diff(marketing, prompt);
+  dd.ops.forEach(op => {
+    if (op.type === 'delete') assert.equal(op.b0, op.b1, 'delete op owns B tokens');
+    if (op.type === 'insert') assert.equal(op.a0, op.a1, 'insert op owns A tokens');
+  });
+  assert.equal(dd.ops.map(op => dd.tokensA.slice(op.a0, op.a1).join('')).join(''), marketing);
+  assert.equal(dd.ops.map(op => dd.tokensB.slice(op.b0, op.b1).join('')).join(''), prompt);
+  assert.ok(dd.changes.added.some(t => /背景与范围/.test(t)), 'diff lost inserted section');
+});
+
+test('空输入不崩溃，返回可执行结构', () => {
+  const a = E.analyze('');
+  assert.equal(a.goal.value, null);
+  assert.ok(a.quality.score < 50);
+  const p = E.optimize(a, { addPlaceholders: true });
+  assert.ok(p.length > 80);
+  assert.ok(!/\[(?:待补充|待确认|TBD)/.test(p), 'empty input should not emit pending markers');
+});
+
+test('选项开关生效', () => {
+  const a = E.analyze(marketing);
+  const p = E.optimize(a, { addRole: false, addChecklist: false, addPlaceholders: false, strength: 'conservative' });
+  assert.ok(!p.includes('# 角色设定'), 'role section should be off');
+  assert.ok(!p.includes('# 执行步骤'), 'steps should be off');
+  assert.ok(!p.includes('待补充'), 'placeholders should be off');
+});
+
+test('默认不写占位符或待确认标记', () => {
+  const p = E.optimize(E.analyze('写个周报'), {});
+  assert.ok(!/\[(?:待补充|待确认|TBD)/.test(p), 'default output should be placeholder-free');
+  assert.ok(p.includes('写个周报'), 'goal should be preserved');
+  assert.ok(!p.includes('信息不足时先标注'), 'instruction should not ask for pending markers');
+});
+
+test('fidelity 模式：保留原文、禁止新增与占位', () => {
+  const src = '本周五下午三点到五点服务器升级，系统可能会中断，请大家提前保存工作。';
+  const a = E.analyze('把下面这段话改写成全员通知，只保留事实，不要添加未提供的信息：' + src);
+  const p = E.optimize(a, {
+    fidelity: true,
+    sourceText: src,
+    outputForm: '全员通知（标题 + 正文）',
+    outputLength: '100–200 字',
+    understanding: '把升级事实改写成可发送的全员通知，不补充动机与范围。',
+    intentLedger: [
+      { requirement: '周五 15:00–17:00 升级', level: '必须', target: '正文时间' },
+      { requirement: '系统可能中断', level: '必须', target: '影响说明' },
+      { requirement: '提前保存工作', level: '必须', target: '行动要求' }
+    ],
+    gaps: [{ gap: '升级目的、责任部门', action: '原文没有，不补' }],
+    acceptance: ['不出现原文没有的时间、部门、联系方式', '不出现占位符'],
+    mustKeep: ['时间：周五 15:00–17:00', '影响：系统可能中断', '行动：提前保存工作']
+  });
+  assert.ok(p.includes(src), 'source missing');
+  assert.ok(p.includes('禁止：新增原文没有的事实'), 'boundary missing');
+  assert.ok(p.includes('时间：周五 15:00–17:00'), 'must-keep missing');
+  assert.ok(p.includes('# 意图账本'), 'intent ledger missing');
+  assert.ok(p.includes('# 信息缺口与处理'), 'gaps missing');
+  assert.ok(p.includes('# 验收'), 'acceptance missing');
+  assert.ok(!p.includes('# 角色'), 'fidelity should not add a role');
+  assert.ok(!p.includes('# 质量要求'), 'fidelity should not add quality boilerplate');
+  assert.ok(!p.includes('[待确认]'), 'fidelity should not suggest placeholders');
+});
+
+test('fidelity 自动计划：无手写账本也能生成缺口与验收', () => {
+  const src = '本周五下午三点到五点服务器升级，系统可能会中断，请大家提前保存工作。';
+  const a = E.analyze('把下面这段话改写成全员通知，只保留事实，不要添加未提供的信息：' + src);
+  const p = E.optimize(a, { fidelity: true, sourceText: src });
+  assert.ok(p.includes(src), 'source missing');
+  assert.ok(p.includes('# 我理解的目标'), 'auto understanding missing');
+  assert.ok(p.includes('# 意图账本'), 'auto ledger missing');
+  assert.ok(p.includes('# 信息缺口与处理'), 'auto gaps missing');
+  assert.ok(p.includes('# 验收'), 'auto acceptance missing');
+  assert.ok(p.includes('不限；原文未规定，不新增长度约束'), 'must not invent a length');
+  assert.ok(p.includes('任务范围未指定') || p.includes('目标受众未指定'), 'expected an inferred gap');
+  assert.ok(!p.includes('[待确认]'), 'auto plan should not suggest placeholders');
+  assert.ok(!p.includes('不要添加未提供的信息：'), 'constraint should not swallow the source after a colon');
+  assert.ok(!p.includes('不要：不要'), 'avoid constraint should not double the negative prefix');
+});
+
+test('语言覆盖：英文长度与中文长度各自成句', () => {
+  const zh = E.analyze(marketing);
+  assert.ok(/300\s*字/.test(JSON.stringify(zh.output)), 'zh length: ' + JSON.stringify(zh.output));
+  const en = E.analyze(english);
+  assert.ok(/150\s*words?/.test(JSON.stringify(en.output)), 'en length: ' + JSON.stringify(en.output));
+});
+
+console.log('\n' + passed + ' passed, ' + failures.length + ' failed\n');
+if (failures.length) {
+  failures.forEach(f => {
+    console.error('--- ' + f.name + ' ---');
+    console.error(f.err.stack);
+  });
+  process.exit(1);
+}
+/* ===== FILE: package.json ===== */
+{
+  "name": "prompt-atelier",
+  "productName": "PromptAtelier",
+  "version": "1.2.1",
+  "private": true,
+  "description": "提示词工坊：把口语化需求拆成五要素，生成结构清晰、可直接执行的提示词。本地运行，不上传原文。",
+  "author": {
+    "name": "Prompt Atelier"
+  },
+  "license": "MIT",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "start:web": "node server.js --open",
+    "test": "node tests/engine.test.js",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dir": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "44.3.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.promptatelier.app",
+    "productName": "PromptAtelier",
+    "copyright": "Copyright © 2026 Prompt Atelier",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "assets/**/*",
+      "electron/**/*",
+      "package.json",
+      "LICENSE",
+      "PRIVACY.md",
+      "THIRD-PARTY-NOTICES.md"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "legalTrademarks": "Prompt Atelier",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "提示词工坊",
+      "uninstallDisplayName": "提示词工坊 ${version}",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "license": "build/license.txt",
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
+      "language": "2052",
+      "artifactName": "PromptAtelier-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "PromptAtelier-Portable-${version}-${arch}.${ext}"
+    }
+  }
