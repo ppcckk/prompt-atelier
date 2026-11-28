@@ -9,7 +9,7 @@
 | 版本号 | 1.2.1 |
 | 软件类型 | 应用软件 / 效率工具 / 文本处理 |
 | 运行平台 | Windows 10（1809+）/ Windows 11，x64 |
-| 安装包 | `PromptAtelier-Setup-1.2.1-x64.exe` |
+| 安装包 | `PromptAtelier-Setup-1.2.1-x64.exe`；下载：https://github.com/ppcckk/prompt-atelier/releases/download/v1.2.1/PromptAtelier-Setup-1.2.1-x64.exe |
 | 安装包大小 | 约 106 MB |
 | 安装方式 | NSIS 每用户安装，可选择目录；另提供便携版 |
 | 卸载方式 | 设置 → 应用 → 提示词工坊 → 卸载；或安装目录 Uninstall |

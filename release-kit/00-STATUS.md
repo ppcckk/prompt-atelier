@@ -14,7 +14,7 @@
 | 类别 | 文件/产物 | 状态 | 说明 |
 | --- | --- | --- | --- |
 | 执行手册 | `ACTION-PLAN.md` | 已完成 | 按顺序的补齐步骤、命令与验证方法 |
-| 提交包 | `outgoing/` | 已完成（预签名） | 1.2.1 安装包硬链接、哈希、一页式清单 |
+| 提交包 | `outgoing/` | 已完成（预签名） | 1.2.1 安装包硬链接、哈希、一页式清单；GitHub Release 已上传 |
 | 签名构建脚本 | `tools/build-signed.ps1` | 已完成 | PFX 一键重建/签名/校验 |
 | 发布校验脚本 | `tools/verify-release.ps1` | 已完成 | 签名/哈希/smoke；支持 -AllowUnsigned |
 | Windows 安装包 | `dist/PromptAtelier-Setup-1.2.1-x64.exe` | 已完成 | NSIS，每用户安装，x64 |

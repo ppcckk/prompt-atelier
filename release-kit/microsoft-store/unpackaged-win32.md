@@ -46,10 +46,10 @@ signtool verify /pa /v dist\PromptAtelier-Setup-1.2.1-x64.exe
 | 产品名称 | 提示词工坊 / Prompt Atelier | 与安装器显示名一致 |
 | 类别 | 效率 / Productivity | 次类别可选开发工具 |
 | 年龄分级 | 3+ / 全年龄 | 无用户生成内容、无广告、无社交 |
-| 隐私政策 URL | 部署后的 `site/privacy.html` | 必须公网 HTTPS 可访问 |
-| 支持 URL | 部署后的 `site/support.html` | 或邮件支持页 |
+| 隐私政策 URL | https://prompt-atelier-1jg.pages.dev/privacy | 已公网 HTTPS 验证 |
+| 支持 URL | https://prompt-atelier-1jg.pages.dev/support | 已公网 HTTPS 验证 |
 | 系统要求 | Windows 10 版本 1809 及以上，x64 | Electron 44 支持 Win10+；实际最低版本以测试为准 |
-| 安装器 URL | 你的 HTTPS 静态文件地址 | 不要用会过期的网盘直链 |
+| 安装器 URL | https://github.com/ppcckk/prompt-atelier/releases/download/v1.2.1/PromptAtelier-Setup-1.2.1-x64.exe | GitHub Releases；稳定版本化路径 |
 | 版权 | Copyright © 2026 Prompt Atelier | 与 LICENSE 一致 |
 | 定价 | 免费 / 可选付费 | 当前无内购、无广告 |
 
