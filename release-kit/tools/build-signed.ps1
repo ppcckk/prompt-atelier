@@ -1,15 +1,15 @@
 #requires -Version 5.1
 <#
-Build and sign Prompt Atelier with an OV/EV code-signing certificate.
+LEGACY PFX PATH ONLY. Public CAs no longer issue new OV/EV code-signing
+private keys as PFX files. Use build-token.ps1 for a hardware token or
+cloud HSM. This script is for a private CA / legacy certificate only.
 
 Usage:
   powershell -NoProfile -ExecutionPolicy Bypass -File release-kit\tools\build-signed.ps1 `
-    -PfxPath C:\certs\prompt-atelier.pfx `
-    -PfxPassword "********"
+    -PfxPath C:\certs\prompt-atelier-legacy.pfx `
+    -PfxPassword "********" -LegacyPfx
 
 Notes:
-- For a hardware-token EV certificate, use the CA's signing tool instead,
-  then run verify-release.ps1 after the build.
 - This script rebuilds dist\ and overwrites the unsigned artifacts.
 - It never prints the certificate password.
 #>
@@ -18,9 +18,15 @@ param(
   [Parameter(Mandatory = $true)]
   [string]$PfxPath,
 
-  [string]$PfxPassword
+  [string]$PfxPassword,
+
+  [switch]$LegacyPfx
 
 )
+
+if (-not $LegacyPfx) {
+  throw 'Public OV/EV keys are token/HSM-backed. Use release-kit\tools\build-token.ps1, or pass -LegacyPfx for a private/legacy PFX.'
+}
 
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path

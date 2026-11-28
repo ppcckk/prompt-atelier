@@ -20,7 +20,7 @@
 | macOS | 构建/签名/公证脚本与 entitlements 已备；缺 Mac 构建机与 Developer ID | [`macos/README.md`](macos/README.md) |
 | Linux | desktop 文件、图标、构建脚本已备；缺 Linux 构建机实测 | [`linux/README.md`](linux/README.md) |
 | 商店截图 | 1920×1080 / 1280×720 / 800×600 已生成 | [`store-assets/screenshots/`](store-assets/screenshots/) |
-| 代码签名 | 操作手册与命令已备；缺证书 | [`signing/README.md`](signing/README.md) |
+| 代码签名 | 获取指南、申请清单、签名/验签脚本已备；缺证书 | [`signing/CERTIFICATE-GUIDE.md`](signing/CERTIFICATE-GUIDE.md) · [`signing/APPLICATION-CHECKLIST.md`](signing/APPLICATION-CHECKLIST.md) |
 
 ## 已生成的 Windows 产物
 
@@ -53,7 +53,7 @@ release-kit/
 
 ## 外部事项（无法在仓库内完成）
 
-1. **受信任代码签名证书**：OV/EV Authenticode，需企业/个人实名与 CA 审核。没有它，Windows 会显示 Unknown publisher / SmartScreen 警告。
+1. **受信任代码签名证书**：IV（个人）/ OV（企业）/ EV Authenticode，私钥在硬件令牌或云 HSM；需实名与 CA 审核。没有它，Windows 会显示 Unknown publisher / SmartScreen 警告。
 2. **商店开发者账号**：Microsoft Partner Center、360/腾讯/华为/联想/小米开放平台，需主体认证。
 3. **公开 HTTPS 域名（已具备）**：已部署 `https://prompt-atelier-1jg.pages.dev/`，隐私 `/privacy`、支持 `/support`；自有域名与备案为可选。
 4. **软件著作权证书**：材料已备，但登记需要申请人身份与官方审查周期。

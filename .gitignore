@@ -3,3 +3,7 @@ dist/
 _install-test*/
 *.log
 .DS_Store
+release-kit/msix-dev/*.pfx
+release-kit/msix-layout/
+dist/*.msix
+dist/*.appx

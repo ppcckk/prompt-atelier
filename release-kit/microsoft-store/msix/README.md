@@ -1,6 +1,6 @@
 # MSIX / APPX 打包说明
 
-版本 1.2.1 · 模板状态
+版本 1.2.1 · 本地测试包已生成
 
 MSIX 是 Microsoft Store 的托管包格式：Store 负责签名、分发与更新，应用运行在 MSIX 身份下。Electron 应用可以打 MSIX，但需要处理：
 
@@ -14,7 +14,8 @@ MSIX 是 Microsoft Store 的托管包格式：Store 负责签名、分发与更�
 
 - `Package.appxmanifest`：清单模板；`Identity Name`、`Publisher`、`PublisherDisplayName` 必须替换为 Partner Center/证书中的实际值。
 - `Assets/`：44/50/150/310×150 图标，已生成。
-- 当前没有生成 `.msix` 包；需要在 Windows 上使用 MakeAppx / electron-builder appx 目标或 Partner Center 打包。
+- 2026-11-28 已用 electron-builder + Windows SDK BuildTools 生成 `dist/PromptAtelier-1.2.1-x64.msix`（163,664,722 B），并用自签名测试证书完成本机安装/启动验证。
+- 测试包身份为 `PromptAtelier` / `CN=Prompt Atelier Test` / `1.2.1.0` / x64；商店正式包必须换成 Partner Center 分配的 Identity/Publisher，并由 Store 重签。
 
 ## 推荐路径
 
@@ -68,9 +69,9 @@ npx electron-builder --win appx
 | 字段 | 当前模板值 | 必须改成 |
 | --- | --- | --- |
 | `Identity Name` | `PromptAtelier` | Partner Center 分配的名称 |
-| `Identity Publisher` | `CN=Prompt Atelier` | 证书 Subject 的完整 DN |
+| `Identity Publisher` | `CN=Prompt Atelier` | 商店为 Partner Center Identity 的 Publisher；本机测试为证书 Subject 的完整 DN |
 | `PublisherDisplayName` | `Prompt Atelier` | 商店显示名 |
-| `Application Id` | `App` | 可保留，需与代码一致 |
+| `Application Id` | `PromptAtelier` | 可保留，需与代码一致 |
 | `Executable` | `PromptAtelier.exe` | 实际主 exe 名 |
 | `Version` | `1.2.1.0` | 与包版本一致 |
 
@@ -85,3 +86,12 @@ npx electron-builder --win appx
 ## 当前结论
 
 MSIX 清单与图标已备，但**没有可提交的 MSIX 包**，也没有证书。它是“需适配后发行”的路径，不是把现有 exe 改个后缀。若目标是尽快上架，先走 `unpackaged-win32.md`。
+
+
+## 本机测试结果（2026-11-28）
+
+- `Add-AppxPackage -Path dist\PromptAtelier-1.2.1-x64.msix` 成功；`Get-AppxPackage` 返回 `1.2.1.0`、`Status=Ok`。
+- 开始菜单出现「提示词工坊」；启动 AUMID `PromptAtelier_cd882hgw4z1z6!PromptAtelier`，窗口标题「提示词工坊 · Prompt Atelier」。
+- 本机安装前需把测试证书加入 **LocalMachine\TrustedPeople / Root**；CurrentUser 不够，否则报 `0x800B0109`。脚本 `release-kit/msix-dev/trust-cert.ps1` 需管理员运行。
+- 未签名包 `-AllowUnsigned` 报 `0x80073D2C`；loose layout 注册报 `0x80073CFF`（需开发者模式/旁加载），因此测试走“签名包 + 机器信任根证书”。
+- 详细步骤与限制见 `release-kit/msix-dev/README.md`。

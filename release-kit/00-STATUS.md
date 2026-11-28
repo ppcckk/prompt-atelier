@@ -20,6 +20,7 @@
 | Windows 安装包 | `dist/PromptAtelier-Setup-1.2.1-x64.exe` | 已完成 | NSIS，每用户安装，x64 |
 | Windows 便携版 | `dist/PromptAtelier-Portable-1.2.1-x64.exe` | 已完成 | 单文件便携 |
 | 免安装目录 | `dist/win-unpacked/` | 已完成 | 解压即用 |
+| MSIX 测试包 | `dist/PromptAtelier-1.2.1-x64.msix` | 已完成（仅本机测试） | 自签名测试证书；商店正式包需 Partner Center 身份与 Store 重签 |
 | 哈希 | `dist/SHA256SUMS.txt` | 已完成 | 三件产物 |
 | 图标 | `store-assets/icons/icon-*.png` | 已完成 | 32–1024 |
 | MSIX 图标 | `build/appx/Assets/` | 已完成 | 44/50/150/310×150 |

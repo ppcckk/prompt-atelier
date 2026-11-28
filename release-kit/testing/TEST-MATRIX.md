@@ -22,6 +22,8 @@
 | Windows 11 x64 安装版 | 已验证 | 安装、启动、示例、优化、导出、关于、卸载 |
 | Windows 11 x64 便携版 | 已验证 | 启动、smoke |
 | Windows 11 x64 解压版 | 已验证 | 启动、smoke |
+| Windows 11 x64 MSIX（测试证书） | 已验证 | `Add-AppxPackage` 成功、`Status=Ok`、开始菜单启动、主窗口正常；需 LocalMachine 信任测试证书 |
+| Windows 11 x64 MSIX（未签名/loose） | 不适用 | `-AllowUnsigned` 0x80073D2C；loose layout 0x80073CFF，需开发者模式 |
 | Windows 10 x64（1809+） | 未覆盖 | Electron 官方支持；需实机复测 |
 | Windows 10 21H2/22H2 | 未覆盖 | 需实机复测 |
 | Windows 11 ARM64 原生 | 未覆盖 | 无 arm64 构建；x64 模拟未验证 |

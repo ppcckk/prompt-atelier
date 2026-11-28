@@ -14,6 +14,7 @@
     "start:web": "node server.js --open",
     "test": "node tests/engine.test.js",
     "dist": "electron-builder --win nsis portable",
+    "dist:appx": "electron-builder --win appx",
     "dist:dir": "electron-builder --win --dir"
   },
   "devDependencies": {
@@ -42,7 +43,6 @@
     ],
     "win": {
       "icon": "build/icon.ico",
-      "rfc3161TimeStampServer": "http://timestamp.digicert.com",
       "requestedExecutionLevel": "asInvoker",
       "legalTrademarks": "Prompt Atelier",
       "target": [
@@ -59,6 +59,20 @@
           ]
         }
       ]
+    },
+    "appx": {
+      "applicationId": "PromptAtelier",
+      "identityName": "PromptAtelier",
+      "publisher": "CN=Prompt Atelier Test",
+      "publisherDisplayName": "Prompt Atelier",
+      "displayName": "提示词工坊",
+      "backgroundColor": "#0b0e14",
+      "languages": [
+        "zh-CN",
+        "en-US"
+      ],
+      "minVersion": "10.0.17763.0",
+      "maxVersionTested": "10.0.26100.0"
     },
     "nsis": {
       "oneClick": false,
